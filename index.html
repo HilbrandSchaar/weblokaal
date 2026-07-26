@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weblokaal — websites voor lokale ondernemers</title>
+<meta name="description" content="Een professionele website voor je bedrijf. Binnen een week online, vanaf €29,99 per maand zonder opstartkosten. Met online agenda voor €54,99. Voor kappers, hoveniers, pedicures, schoonmakers en andere lokale ondernemers.">
+<link rel="canonical" href="https://weblokaal.com/">
+<meta property="og:title" content="Weblokaal — websites voor lokale ondernemers">
+<meta property="og:description" content="Binnen een week online. €29,99 per maand, alles inbegrepen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://weblokaal.com/">
+<meta property="og:locale" content="nl_NL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Weblokaal",
+  "description": "Websites voor lokale ondernemers. Binnen een week online voor €29,99 per maand.",
+  "url": "https://weblokaal.com/",
+  "areaServed": { "@type": "Country", "name": "Nederland" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Leeuwarden", "addressCountry": "NL" },
+  "priceRange": "€29,99 - €54,99 per maand"
+}
+</script>
+<style>
+  :root{
+    --nacht:#16211C;
+    --gevel:#1F2E27;
+    --raam:#FFD166;
+    --papier:#F3F5F1;
+    --wit:#FFFFFF;
+    --inkt:#16211C;
+    --grijs:#5E6E67;
+    --lijn:#D8DED7;
+    --groen:#2C6A50;
+    --groen-licht:#E3EFE8;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--papier);color:var(--inkt);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:'Bricolage Grotesque','Inter',sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.025em}
+  h1{font-size:clamp(34px,6.4vw,62px)}
+  h2{font-size:clamp(26px,4.2vw,40px);margin-bottom:14px}
+  h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  p{color:var(--grijs)}
+  section{padding:clamp(54px,8vw,92px) 0}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--groen);margin-bottom:12px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(243,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--lijn)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .merk{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none;color:var(--inkt)}
+  .merk span{color:var(--groen)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--grijs);text-decoration:none;font-size:15px;font-weight:500}
+  .nav-links a:hover{color:var(--inkt)}
+  .knop{
+    display:inline-block;background:var(--groen);color:#fff;text-decoration:none;
+    padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px;border:none;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,background .15s ease;
+  }
+  .knop:hover{background:#22563F;transform:translateY(-1px)}
+  .knop.groot{padding:15px 26px;font-size:16.5px}
+  .knop.licht{background:var(--wit);color:var(--inkt);border:1px solid var(--lijn)}
+  .knop.licht:hover{background:var(--groen-licht);border-color:var(--groen)}
+  .burger{display:none;background:none;border:1px solid var(--lijn);border-radius:8px;padding:9px 11px;cursor:pointer}
+  .burger span{display:block;width:19px;height:2px;background:var(--inkt);margin:4px 0;border-radius:2px}
+
+  /* hero */
+  .hero{padding-top:clamp(46px,7vw,78px);padding-bottom:0}
+  .hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:34em;margin-top:18px}
+  .hero-acties{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .onder{font-size:14px;color:var(--grijs);margin-top:16px}
+
+  /* signature: de straat */
+  .straat-blok{background:var(--nacht);margin-top:clamp(44px,6vw,72px);padding:34px 0 26px}
+  .straat-kop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .straat-kop p{color:#9BAAA3;font-size:15px;max-width:30em}
+  .straat svg{display:block;width:100%;height:auto}
+  .pand-donker .raam{fill:#2B3A33;transition:fill .5s ease}
+  .pand-donker.aan .raam{fill:var(--raam)}
+  .pand-donker .bord{opacity:1;transition:opacity .4s ease}
+  .pand-donker.aan .bord{opacity:0}
+  #lichtknop{margin-top:18px}
+
+  /* voordelen */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
+  .kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:22px}
+  .kaart h3{margin-bottom:7px}
+  .kaart p{font-size:15px}
+
+  /* prijs */
+  .pakketten{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:26px}
+  .pakket{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column}
+  .pakket.uitgelicht{border-color:var(--groen);box-shadow:0 0 0 1px var(--groen)}
+  .pakket-label{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--groen);margin-bottom:10px}
+  .pakket .bedrag{font-size:clamp(36px,5vw,50px)}
+  .pakket p.uitleg{font-size:15px;margin-top:8px}
+  .pakket p.startkosten{font-size:13.5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--lijn)}
+  .pakket ul.check{margin:20px 0 24px}
+  .pakket .knop{margin-top:auto;text-align:center}
+  .bedrag{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,68px);letter-spacing:-.04em;line-height:1}
+  .bedrag small{font-size:18px;font-weight:600;color:var(--grijs);letter-spacing:0}
+  ul.check{list-style:none;display:grid;gap:11px}
+  ul.check li{padding-left:28px;position:relative;font-size:15.5px}
+  ul.check li::before{
+    content:"";position:absolute;left:0;top:6px;width:17px;height:17px;border-radius:50%;
+    background:var(--groen-licht);border:1px solid var(--groen);
+  }
+  ul.check li::after{
+    content:"";position:absolute;left:5px;top:10px;width:6px;height:3px;
+    border-left:2px solid var(--groen);border-bottom:2px solid var(--groen);transform:rotate(-45deg);
+  }
+
+  /* stappen */
+  .stappen{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:34px;counter-reset:s}
+  .stap{counter-increment:s;padding-top:16px;border-top:2px solid var(--inkt)}
+  .stap::before{content:counter(s);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:14px;color:var(--groen);display:block;margin-bottom:6px}
+  .stap p{font-size:15px;margin-top:5px}
+
+  /* werk */
+  .werk{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:24px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-top:30px}
+  .werk a{color:var(--groen);font-weight:600;text-decoration:none}
+  .werk a:hover{text-decoration:underline}
+
+  /* vragen */
+  details{background:var(--wit);border:1px solid var(--lijn);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  summary{padding:16px 20px;cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--groen);font-weight:700;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 20px 18px;font-size:15.5px}
+
+  /* slot + footer */
+  .slot{background:var(--nacht);color:var(--wit);border-radius:14px;padding:clamp(30px,5vw,52px);text-align:center;margin-bottom:clamp(54px,8vw,80px)}
+  .slot h2{color:var(--wit)}
+  .slot p{color:#9BAAA3;max-width:32em;margin:0 auto}
+  .slot .knop{background:var(--raam);color:var(--nacht);margin-top:24px}
+  .slot .knop:hover{background:#FFDC8A}
+  footer{border-top:1px solid var(--lijn);padding:34px 0 48px;font-size:14px;color:var(--grijs)}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:var(--grijs)}
+
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--groen);outline-offset:2px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .pakketten{grid-template-columns:1fr}
+    .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--papier);border-bottom:1px solid var(--lijn);flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 18px}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--lijn)}
+    .nav-links .knop{margin-top:12px;text-align:center;border-bottom:none}
+    .burger{display:block}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="merk">Web<span>lokaal</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="menu">
+      <a href="#watjekrijgt">Wat je krijgt</a>
+      <a href="#prijs">Prijs</a>
+      <a href="#werkwijze">Hoe het werkt</a>
+      <a href="#vragen">Vragen</a>
+      <a class="knop" href="https://wa.me/31650613455">Stuur een appje</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>De hele straat staat online.<br>Jij nog niet.</h1>
+      <p class="lead">Weblokaal maakt websites voor kappers, hoveniers, pedicures, schoonmakers en iedereen die z'n werk lokaal doet. Binnen een week online, vanaf €29,99 per maand zonder opstartkosten.</p>
+      <div class="hero-acties">
+        <a class="knop groot" href="https://wa.me/31650613455">Stuur een appje</a>
+        <a class="knop groot licht" href="#prijs">Wat kost het?</a>
+      </div>
+      <p class="onder">Geen technische kennis nodig. Je hoeft alleen te vertellen wat je doet.</p>
+    </div>
+  </section>
+
+  <!-- signature -->
+  <div class="straat-blok">
+    <div class="wrap">
+      <div class="straat-kop">
+        <div>
+          <p style="color:#9BAAA3">Klanten zoeken op hun telefoon naar een bedrijf bij hen in de buurt. Wie geen website heeft, staat er donker bij.</p>
+        </div>
+      </div>
+      <div class="straat">
+        <svg viewBox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Een rij winkelpanden waarvan er één donker is">
+          <!-- pand 1 -->
+          <g>
+            <rect x="10" y="70" width="150" height="120" fill="#1F2E27"/>
+            <rect x="10" y="62" width="150" height="12" fill="#2C6A50"/>
+            <rect x="30" y="92" width="45" height="34" rx="2" fill="#FFD166"/>
+            <rect x="95" y="92" width="45" height="34" rx="2" fill="#FFD166"/>
+            <rect x="62" y="146" width="42" height="44" rx="2" fill="#FFD166"/>
+          </g>
+          <!-- pand 2 -->
+          <g>
+            <rect x="172" y="46" width="140" height="144" fill="#1F2E27"/>
+            <rect x="172" y="38" width="140" height="12" fill="#2C6A50"/>
+            <rect x="192" y="70" width="45" height="30" rx="2" fill="#FFD166"/>
+            <rect x="250" y="70" width="45" height="30" rx="2" fill="#FFD166"/>
+            <rect x="192" y="118" width="45" height="30" rx="2" fill="#FFD166"/>
+            <rect x="243" y="152" width="46" height="38" rx="2" fill="#FFD166"/>
+          </g>
+          <!-- pand 3 -->
+          <g>
+            <rect x="324" y="82" width="128" height="108" fill="#1F2E27"/>
+            <rect x="324" y="74" width="128" height="12" fill="#2C6A50"/>
+            <rect x="344" y="102" width="88" height="32" rx="2" fill="#FFD166"/>
+            <rect x="368" y="150" width="40" height="40" rx="2" fill="#FFD166"/>
+          </g>
+
+          <!-- pand 4: het donkere pand -->
+          <g id="jouwpand" class="pand-donker">
+            <rect x="464" y="58" width="140" height="132" fill="#141F1A"/>
+            <rect x="464" y="50" width="140" height="12" fill="#33463D"/>
+            <rect class="raam" x="484" y="80" width="45" height="32" rx="2" fill="#2B3A33"/>
+            <rect class="raam" x="542" y="80" width="45" height="32" rx="2" fill="#2B3A33"/>
+            <rect class="raam" x="512" y="132" width="44" height="58" rx="2" fill="#2B3A33"/>
+            <g class="bord">
+              <rect x="492" y="6" width="84" height="30" rx="4" fill="#F3F5F1"/>
+              <text x="534" y="26" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#16211C">jouw zaak</text>
+              <rect x="532" y="36" width="4" height="14" fill="#F3F5F1"/>
+            </g>
+          </g>
+
+          <!-- pand 5 -->
+          <g>
+            <rect x="616" y="76" width="132" height="114" fill="#1F2E27"/>
+            <rect x="616" y="68" width="132" height="12" fill="#2C6A50"/>
+            <rect x="636" y="98" width="42" height="30" rx="2" fill="#FFD166"/>
+            <rect x="690" y="98" width="42" height="30" rx="2" fill="#FFD166"/>
+            <rect x="662" y="148" width="42" height="42" rx="2" fill="#FFD166"/>
+          </g>
+          <!-- pand 6 -->
+          <g>
+            <rect x="760" y="52" width="145" height="138" fill="#1F2E27"/>
+            <rect x="760" y="44" width="145" height="12" fill="#2C6A50"/>
+            <rect x="782" y="76" width="48" height="30" rx="2" fill="#FFD166"/>
+            <rect x="843" y="76" width="42" height="30" rx="2" fill="#FFD166"/>
+            <rect x="782" y="122" width="48" height="30" rx="2" fill="#FFD166"/>
+            <rect x="838" y="152" width="47" height="38" rx="2" fill="#FFD166"/>
+          </g>
+          <!-- pand 7 -->
+          <g>
+            <rect x="917" y="88" width="73" height="102" fill="#1F2E27"/>
+            <rect x="917" y="80" width="73" height="12" fill="#2C6A50"/>
+            <rect x="933" y="106" width="42" height="28" rx="2" fill="#FFD166"/>
+            <rect x="938" y="152" width="32" height="38" rx="2" fill="#FFD166"/>
+          </g>
+          <!-- stoep -->
+          <rect x="0" y="190" width="1000" height="6" fill="#33463D"/>
+        </svg>
+      </div>
+      <button class="knop" id="lichtknop">Doe het licht aan</button>
+    </div>
+  </div>
+
+  <section id="watjekrijgt">
+    <div class="wrap reveal">
+      <p class="eyebrow">Wat je krijgt</p>
+      <h2>Eén website die z'n werk doet</h2>
+      <p style="max-width:36em">Geen bouwpakket waar je zelf mee aan de slag moet. Ik maak 'm, ik zet 'm online, ik houd 'm bij.</p>
+      <div class="grid">
+        <div class="kaart">
+          <h3>Vindbaar in Google</h3>
+          <p>Ingericht op wat jij doet en waar je zit, zodat mensen je vinden als ze zoeken.</p>
+        </div>
+        <div class="kaart">
+          <h3>Goed op de telefoon</h3>
+          <p>De meeste klanten kijken op hun mobiel. Daar is de site op gebouwd, niet op achteraf aangepast.</p>
+        </div>
+        <div class="kaart">
+          <h3>Direct contact</h3>
+          <p>Bellen, appen of een afspraak aanvragen met één tik. Zonder formulieren waar niemand doorheen komt.</p>
+        </div>
+        <div class="kaart">
+          <h3>Wijzigingen inbegrepen</h3>
+          <p>Nieuwe prijzen, andere openingstijden, foto's erbij? Je stuurt een appje en het staat er.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prijs">
+    <div class="wrap reveal">
+      <p class="eyebrow">Prijs</p>
+      <h2>Twee opties, allebei alles inbegrepen</h2>
+      <div class="pakketten">
+
+        <div class="pakket">
+          <div class="pakket-label">Website</div>
+          <div class="bedrag">€29,<span style="font-size:.6em">99</span> <small>p/m</small></div>
+          <p class="uitleg">Voor iedereen die online wil staan en gevonden wil worden.</p>
+          <p class="startkosten">Geen opstartkosten.</p>
+          <ul class="check">
+            <li>Website op maat voor jouw bedrijf</li>
+            <li>Domeinnaam en hosting geregeld</li>
+            <li>Beveiligd met een slotje (SSL)</li>
+            <li>Aanpassingen wanneer je ze nodig hebt</li>
+            <li>Onderhoud en updates</li>
+            <li>Maandelijks opzegbaar</li>
+          </ul>
+          <a class="knop licht" href="https://wa.me/31650613455">Stuur een appje</a>
+        </div>
+
+        <div class="pakket uitgelicht">
+          <div class="pakket-label">Website met online agenda</div>
+          <div class="bedrag">€54,<span style="font-size:.6em">99</span> <small>p/m</small></div>
+          <p class="uitleg">Voor salons en praktijken waar klanten een afspraak maken.</p>
+          <p class="startkosten">Eenmalig €99 voor het inrichten van je agenda: al je behandelingen, tijden en openingsuren staan er klaar in.</p>
+          <ul class="check">
+            <li>Alles uit het website-pakket</li>
+            <li>Klanten boeken 24/7 vanaf je eigen site</li>
+            <li>Agenda die je overal bijhoudt, ook op je telefoon</li>
+            <li>Automatische bevestiging naar je klant</li>
+            <li>Herinnering vooraf, dus minder no-shows</li>
+            <li>Geen commissie per boeking</li>
+          </ul>
+          <a class="knop" href="https://wa.me/31650613455">Stuur een appje</a>
+        </div>
+
+      </div>
+      <p style="font-size:14px;margin-top:16px">Alle bedragen zijn inclusief btw. Het maandbedrag gaat per automatische incasso. Overstappen van het ene naar het andere pakket kan altijd.</p>
+    </div>
+  </section>
+
+  <section id="werkwijze">
+    <div class="wrap reveal">
+      <p class="eyebrow">Hoe het werkt</p>
+      <h2>Van appje tot online in een week</h2>
+      <div class="stappen">
+        <div class="stap">
+          <h3>Je vertelt wat je doet</h3>
+          <p>Een gesprek van een kwartier. Wat voor werk, welke klanten, wat wil je dat er gebeurt als iemand de site vindt.</p>
+        </div>
+        <div class="stap">
+          <h3>Ik bouw 'm</h3>
+          <p>Je krijgt de site te zien voordat er iets vaststaat. Niet goed? Dan pas ik 'm aan tot het klopt.</p>
+        </div>
+        <div class="stap">
+          <h3>Hij gaat online</h3>
+          <p>Domein, hosting en beveiliging regel ik. Jij hoeft nergens in te loggen.</p>
+        </div>
+        <div class="stap">
+          <h3>Ik houd 'm bij</h3>
+          <p>Zolang je klant bent blijft de site actueel. Wijziging nodig? Appje is genoeg.</p>
+        </div>
+      </div>
+
+      <div class="werk">
+        <div>
+          <h3>Al gemaakt</h3>
+          <p style="font-size:15px;margin-top:4px">natalianailsalon.nl — nagelsalon met online afspraakaanvraag.</p>
+        </div>
+        <a href="https://natalianailsalon.nl" target="_blank" rel="noopener">Bekijk de site →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="vragen">
+    <div class="wrap reveal">
+      <p class="eyebrow">Vragen</p>
+      <h2>Wat mensen meestal vragen</h2>
+      <div style="margin-top:26px">
+        <details>
+          <summary>Ik heb al een Facebook- of Instagrampagina, is dat niet genoeg?</summary>
+          <p>Voor bestaande klanten werkt dat prima. Maar wie jou nog niet kent, zoekt in Google — en daar kom je met een socialpagina zelden bovenaan. Bovendien is die pagina niet van jou: het platform bepaalt wie 'm ziet.</p>
+        </details>
+        <details>
+          <summary>Moet ik zelf iets bijhouden?</summary>
+          <p>Nee. Je hoeft nergens in te loggen en niks te installeren. Wil je iets veranderen, dan stuur je een bericht en dan regel ik het.</p>
+        </details>
+        <details>
+          <summary>Hoe werkt die online agenda precies?</summary>
+          <p>Je klanten kiezen op je website een behandeling en een tijd, en die afspraak staat meteen in je agenda — op je telefoon, tablet of computer. Ze krijgen automatisch een bevestiging en vooraf een herinnering. Jij hoeft er niets voor te doen behalve één keer met mij doornemen welke behandelingen je aanbiedt en hoe lang ze duren.</p>
+        </details>
+        <details>
+          <summary>Kan ik stoppen wanneer ik wil?</summary>
+          <p>Ja, maandelijks opzegbaar. Geen jaarcontract, geen opzegtermijn van een half jaar.</p>
+        </details>
+        <details>
+          <summary>Wat als ik al een domeinnaam heb?</summary>
+          <p>Die kunnen we gewoon gebruiken. Heb je er nog geen, dan regel ik 'm voor je.</p>
+        </details>
+        <details>
+          <summary>Werk je alleen in het noorden?</summary>
+          <p>Nee, door heel Nederland. Het werk gaat via telefoon, WhatsApp en mail — dat werkt in Groningen net zo goed als in Tilburg.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="slot reveal">
+      <h2>Zullen we even kort bellen?</h2>
+      <p>Een appje is genoeg. Ik laat je zien hoe jouw site eruit zou zien voordat je iets beslist.</p>
+      <a class="knop groot" href="https://wa.me/31650613455">Stuur een appje</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="merk" style="font-size:18px;margin-bottom:6px">Web<span>lokaal</span></div>
+      <div>Websites voor lokale ondernemers · Leeuwarden</div>
+    </div>
+    <div>
+      <div><a href="https://wa.me/31650613455">WhatsApp</a> · <a href="mailto:info@weblokaal.com">info@weblokaal.com</a></div>
+      <div style="margin-top:6px">KvK 77981197</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // menu
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); });
+  });
+
+  // het licht aan
+  var pand = document.getElementById('jouwpand'), knop = document.getElementById('lichtknop');
+  knop.addEventListener('click', function(){
+    var aan = pand.classList.toggle('aan');
+    knop.textContent = aan ? 'Zo dus.' : 'Doe het licht aan';
+  });
+
+  // reveal
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
