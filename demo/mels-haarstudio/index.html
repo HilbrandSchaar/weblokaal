@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mel's Haarstudio | Kapsalon aan huis in Franeker</title>
+<meta name="description" content="Mel's Haarstudio is een kleine, gezellige kapsalon aan huis in Franeker. Knippen, kleuren, blonderen en balayage. Boek online.">
+<!-- Voorbeeldwebsite: niet laten indexeren door zoekmachines. Weghalen bij livegang. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5EFEA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23F5EFEA' stroke='%23141211' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Didot,Georgia,serif' font-size='34' fill='%23141211'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/werk-7.webp">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.body)document.body.classList.add('is-aan')},2500)</script>
+<style>
+@font-face{font-family:"Italiana";src:url("fonts/italiana.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jost";src:url("fonts/jost.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
+:root{
+  --porselein:#F5EFEA;   /* de lichte wand */
+  --wit:#FBF8F5;
+  --blos:#EDE2DA;
+  --inkt:#141211;        /* zwart, zoals het logo en de spiegels */
+  --dof:#625A55;
+  --honing:#C4955A;      /* blond, het accent */
+  --honing-diep:#85602D;
+  --hout:#B5875C;
+  --lijn:rgba(20,18,17,.14);
+  --display:"Italiana","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Jost","Futura","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --rand:clamp(20px,5.2vw,72px);
+  --max:1180px;
+  --zacht:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--porselein);color:var(--inkt);font-family:var(--sans);font-weight:400;font-size:1.1rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,dl,dd,address,blockquote{margin:0;padding:0}
+ul{list-style:none}
+address{font-style:normal}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.005em}
+h1 em,h2 em{font-style:normal;color:var(--honing-diep)}
+::selection{background:var(--honing);color:#fff}
+:focus-visible{outline:2px solid var(--inkt);outline-offset:4px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--inkt);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+
+.label{display:inline-flex;align-items:center;gap:12px;font:500 .78rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--dof)}
+.label::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--inkt);flex:none}
+h2{font-size:clamp(2.6rem,6.4vw,4.4rem);line-height:1.02;margin-top:18px;text-wrap:balance}
+.intro{color:var(--dof);max-width:31em;margin-top:16px;text-wrap:pretty}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:56px;padding:0 1.8em;border-radius:999px;border:1.5px solid var(--inkt);font:500 .95rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;background:transparent;color:var(--inkt);transition:background-color .3s,color .3s,transform .3s var(--zacht)}
+.btn:hover{background:var(--inkt);color:var(--porselein)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--zwart{background:var(--inkt);color:var(--porselein)}
+.btn--zwart:hover{background:var(--honing-diep);border-color:var(--honing-diep)}
+
+/* kenmerk: de ronde zwarte spiegel. Foto's krijgen een dunne zwarte ring. */
+.ring{position:relative;border-radius:50%;padding:10px;border:2px solid var(--inkt)}
+.ring .foto{border-radius:50%;overflow:hidden;aspect-ratio:1;background:var(--blos)}
+.ring img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- kopbalk ---------- */
+.kopbalk{position:sticky;top:0;z-index:90;height:0}
+.kopbalk__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px;padding:0 max(var(--rand),calc((100% - var(--max))/2));transition:background-color .35s,box-shadow .35s}
+.is-gescrold .kopbalk__in{background:rgba(245,239,234,.95);box-shadow:0 1px 0 var(--lijn)}
+.merk img{height:44px;width:auto;opacity:0;transition:opacity .35s}
+.is-gescrold .merk img{opacity:1}
+.nav{display:none}
+.kopbalk .btn{min-height:44px;padding:0 1.2em;font-size:.82rem}
+@media (min-width:980px){
+  .kopbalk__in{height:86px}
+  .nav{display:flex;gap:32px;margin-left:auto;margin-right:12px}
+  .nav a{font:500 .85rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:10px 0;border-bottom:1.5px solid transparent;transition:border-color .3s}
+  .nav a:hover{border-color:var(--inkt)}
+  .merk img{height:52px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(80% 60% at 80% 30%,var(--wit) 0,rgba(251,248,245,0) 70%)}
+.hero__in{max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:96px var(--rand) 64px;display:grid;gap:44px}
+.logo-groot{width:min(78%,380px)}
+.logo-groot img{width:100%}
+/* de spiegeling uit het oorspronkelijke logo, maar dan echt */
+.logo-groot .spiegel{transform:scaleY(-1);opacity:.16;margin-top:4px;-webkit-mask-image:linear-gradient(to top,#000 0,transparent 32%);mask-image:linear-gradient(to top,#000 0,transparent 32%);height:auto}
+.logo-groot .spiegel-wrap{height:clamp(40px,8vw,72px);overflow:hidden}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);line-height:1.08;margin-top:10px;max-width:15em}
+.hero__sub{color:var(--dof);max-width:29em;margin-top:16px;font-size:1.14rem}
+.hero__knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:1rem;color:var(--dof)}
+.hero__meta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--inkt);font-weight:500}
+.ster{width:16px;height:16px;fill:var(--honing);flex:none}
+.hero__beeld{position:relative;width:min(90%,420px);justify-self:center}
+.hero__beeld .klein{position:absolute;width:42%;left:-12%;bottom:-4%;background:var(--porselein)}
+.hero__beeld .klein.ring{padding:7px}
+@media (min-width:980px){
+  .hero__in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(48px,6vw,100px);padding:clamp(130px,16vh,170px) var(--rand) clamp(90px,11vh,120px);min-height:min(100vh,900px)}
+  .logo-groot{width:min(100%,440px)}
+  .hero h1{font-size:clamp(2.8rem,3.8vw,3.6rem)}
+  .hero__beeld{width:100%;max-width:470px;justify-self:end}
+}
+
+/* ---------- secties ---------- */
+.sec{padding:clamp(72px,10vw,130px) var(--rand)}
+.sec__in{max-width:var(--max);margin:0 auto}
+.wit{background:var(--wit)}
+.donker{background:var(--inkt);color:var(--porselein)}
+.donker .label{color:rgba(245,239,234,.7)}
+.donker .label::before{border-color:var(--porselein)}
+.donker .intro{color:rgba(245,239,234,.72)}
+.donker h2 em{color:var(--honing)}
+
+/* over */
+.over{display:grid;gap:40px;align-items:center}
+.over__beeld{width:min(80%,360px);justify-self:center}
+.over p.tekst{color:var(--dof);max-width:31em;margin-top:18px}
+.over__punten{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--lijn)}
+.over__punten li{padding:14px 0;border-bottom:1px solid var(--lijn);display:flex;gap:14px;align-items:baseline}
+.over__punten b{font:400 1.5rem/1 var(--display);color:var(--honing-diep);min-width:1.4em}
+@media (min-width:900px){.over{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(56px,8vw,120px)}.over__beeld{width:100%;max-width:420px}}
+
+/* diensten */
+.dn{display:grid;gap:44px}
+.dienst li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-bottom:1px solid rgba(245,239,234,.18)}
+.dienst li:first-child{border-top:1px solid rgba(245,239,234,.18)}
+.dienst h3{font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.1}
+.dienst p{color:rgba(245,239,234,.65);font-size:.98rem;text-align:right;max-width:15em}
+.dn .btn{margin-top:30px;border-color:var(--porselein);color:var(--porselein)}
+.dn .btn:hover{background:var(--porselein);color:var(--inkt)}
+@media (min-width:980px){.dn{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,7vw,110px);align-items:start}.dn__kop{position:sticky;top:120px}}
+
+/* werk */
+.werk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.werk figure{overflow:hidden;border-radius:999px 999px 18px 18px;background:var(--blos);aspect-ratio:3/4.1}
+.werk figure:nth-child(3n+2){border-radius:18px}
+.werk img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--zacht)}
+.werk figure:hover img{transform:scale(1.05)}
+@media (min-width:760px){.werk{grid-template-columns:repeat(3,1fr);gap:22px}.werk figure:nth-child(3n+2){transform:translateY(46px)}}
+
+/* reviews */
+.rev{display:grid;gap:44px}
+.rev__score{text-align:center}
+.rev__score .ring{width:220px;height:220px;margin:0 auto;display:grid;place-items:center;padding:0}
+.rev__score b{font:400 5.4rem/1 var(--display)}
+.rev__score .sterren{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.sterren svg{width:20px;height:20px;fill:var(--honing)}
+.rev__score p{color:var(--dof);margin-top:8px;font-size:1rem}
+.rev__score a{display:inline-block;margin-top:14px;font-weight:500;text-underline-offset:4px}
+.quotes{display:grid;gap:18px}
+.quote{background:var(--wit);border-radius:26px;padding:28px 26px;border:1px solid var(--lijn)}
+.quote blockquote p{font:400 clamp(1.45rem,2.4vw,1.75rem)/1.3 var(--display)}
+.quote figcaption{margin-top:16px;font:500 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dof)}
+.quote:first-child{background:var(--inkt);color:var(--porselein);border-color:var(--inkt)}
+.quote:first-child figcaption{color:rgba(245,239,234,.65)}
+@media (min-width:980px){.rev{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:clamp(48px,6vw,96px)}.quotes{grid-template-columns:1fr 1fr}.quote:first-child{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}}
+
+/* bezoek */
+.bez{display:grid;gap:40px;align-items:center}
+.bez__adres{margin-top:22px;font-size:1.2rem;line-height:1.55}
+.bez__adres a{font-weight:500;text-underline-offset:5px;text-decoration-color:var(--honing);text-decoration-thickness:2px}
+.bez__adres p{margin-top:10px}
+.bez__knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.afspraak{border:2px solid var(--inkt);border-radius:50%;aspect-ratio:1;width:min(100%,380px);justify-self:center;display:grid;place-items:center;text-align:center;padding:12%}
+.afspraak h3{font-size:2.3rem;line-height:1.05}
+.afspraak p{color:var(--dof);margin-top:12px;font-size:1rem}
+.afspraak .btn{margin-top:20px}
+@media (min-width:900px){.bez{grid-template-columns:1fr 1fr}}
+
+/* voet */
+.voet{background:var(--inkt);color:rgba(245,239,234,.75)}
+.voet__in{max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:clamp(52px,7vw,84px) var(--rand) 30px;display:grid;gap:36px}
+.voet__merk img{width:min(220px,55%)}
+.voet__kol{display:grid;gap:26px}
+.voet h3{font:500 .76rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--honing);margin-bottom:12px}
+.voet a{text-decoration:none}.voet a:hover{color:#fff}
+.voet__klein{border-top:1px solid rgba(245,239,234,.18);padding-top:22px;font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;color:rgba(245,239,234,.55)}
+.voet__klein a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){.voet__in{grid-template-columns:auto 1fr;align-items:start}.voet__kol{grid-template-columns:repeat(3,1fr)}.voet__klein{grid-column:1/-1}}
+
+/* vaste balk op telefoon */
+.mobbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--porselein);border-top:1px solid var(--lijn);transform:translateY(110%);visibility:hidden;transition:transform .4s var(--zacht),visibility 0s linear .4s}
+.mobbar.is-zichtbaar{transform:none;visibility:visible;transition:transform .4s var(--zacht)}
+.mobbar .btn{flex:1 1 0;min-height:52px;padding:0 .6em}
+.mobbar .btn--zwart{flex-grow:2}
+@media (min-width:980px){.mobbar{display:none}}
+@media (max-width:979px){.wl-blok{padding-bottom:calc(44px + 74px + env(safe-area-inset-bottom))}}
+
+/* ---------- beweging ---------- */
+.js [data-op]{opacity:0;transform:translateY(20px)}
+.js .is-aan [data-op]{opacity:1;transform:none;transition:opacity .9s ease,transform .9s var(--zacht);transition-delay:calc(var(--i,0)*100ms + 150ms)}
+.js .logo-groot{opacity:0;filter:blur(8px)}
+.js .is-aan .logo-groot{opacity:1;filter:none;transition:opacity 1.2s ease,filter 1.2s ease}
+.js .hero__beeld .groot .foto{clip-path:circle(0% at 50% 50%)}
+.js .is-aan .hero__beeld .groot .foto{clip-path:circle(50% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1) .3s}
+.js .hero__beeld .groot{border-color:transparent}
+.js .is-aan .hero__beeld .groot{border-color:var(--inkt);transition:border-color 1s ease 1.2s}
+.js .hero__beeld .klein{opacity:0;transform:scale(.7)}
+.js .is-aan .hero__beeld .klein{opacity:1;transform:none;transition:opacity .8s ease 1.2s,transform 1s cubic-bezier(.3,1.4,.5,1) 1.2s}
+.js [data-toon]{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s var(--zacht);transition-delay:var(--w,0ms)}
+.js [data-toon].in{opacity:1;transform:none}
+@media (min-width:760px){.js .werk figure:nth-child(3n+2)[data-toon]{transform:translateY(70px)}.js .werk figure:nth-child(3n+2)[data-toon].in{transform:translateY(46px)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-op],.js [data-toon],.js .logo-groot,.js .hero__beeld .klein{opacity:1!important;filter:none!important}
+  .js [data-op],.js .hero__beeld .klein{transform:none!important}
+  .js .hero__beeld .groot .foto{clip-path:none!important}
+  .js .hero__beeld .groot{border-color:var(--inkt)!important}
+}
+
+/* ---------- Weblokaal: hoort niet bij de site van de salon ---------- */
+.wl-bar,.wl-blok{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wl-bar{background:#1A211D;color:#DDE3DE;display:flex;align-items:center;justify-content:center;gap:10px 14px;padding:8px 14px;font-size:.8rem;line-height:1.3;position:relative;z-index:95}
+.wl-bar strong{color:#fff;font-weight:700}
+.wl-bar .wl-groen{color:#8CC0A2}
+.wl-bar a{flex:none;background:#F8CF6A;color:#1A211D;font-weight:700;text-decoration:none;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.wl-blok{background:#1A211D;color:#DDE3DE;padding:44px var(--rand);text-align:center}
+.wl-blok__in{max-width:620px;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.wl-blok p{font-size:1rem;line-height:1.5}
+.wl-blok .wl-blok__merk{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:#fff}
+.wl-blok .wl-blok__kop{font-weight:800;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;line-height:1.1;color:#fff}
+.wl-blok__prijs strong{color:#F8CF6A}
+.wl-blok .wl-wens{border:1.5px solid rgba(248,207,106,.55);border-radius:12px;padding:12px 16px}
+.wl-wens strong{color:#fff}
+.wl-knop{display:inline-flex;align-items:center;gap:10px;background:#F8CF6A;color:#1A211D;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 24px;margin-top:6px}
+.wl-knop svg{width:20px;height:20px}
+.wl-blok .wl-klein{font-size:.8rem;color:#9FAAA3}
+</style>
+</head>
+<body>
+
+<!-- ============ WEBLOKAAL DEMO-BALK: START (weghalen bij livegang) ============ -->
+<aside class="wl-bar" aria-label="Over deze voorbeeldwebsite">
+  <span>Voorbeeld voor <strong>Mel's Haarstudio</strong> door <strong>Web<span class="wl-groen">lokaal</span></strong>. Alles is nog aan te passen.</span>
+  <a href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Mel's%20Haarstudio%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener">Zet live</a>
+</aside>
+<!-- ============ WEBLOKAAL DEMO-BALK: EINDE ============ -->
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<div class="kopbalk">
+  <div class="kopbalk__in">
+    <a class="merk" href="#top" aria-label="Mel's Haarstudio, naar boven"><img src="img/logo.webp" width="900" height="701" alt="Mel's Haarstudio"></a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#over">Melanie</a>
+      <a href="#diensten">Behandelingen</a>
+      <a href="#werk">Werk</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#bezoek">Bezoek</a>
+    </nav>
+    <a class="btn btn--zwart" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Boek online</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero__in">
+    <div class="hero__tekst">
+      <div class="logo-groot">
+        <img src="img/logo.webp" width="900" height="701" alt="Mel's Haarstudio">
+        <div class="spiegel-wrap" aria-hidden="true"><img class="spiegel" src="img/logo.webp" width="900" height="701" alt=""></div>
+      </div>
+      <h1 data-op style="--i:1">Een kleine, gezellige kapsalon <em>aan huis</em> in Franeker.</h1>
+      <p class="hero__sub" data-op style="--i:2">Knippen, kleuren, blonderen en balayage. Bij Melanie, die de tijd voor je neemt en echt luistert naar wat je wilt.</p>
+      <div class="hero__knoppen" id="heroknoppen" data-op style="--i:3">
+        <a class="btn btn--zwart" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Boek online</a>
+        <a class="btn" href="tel:+31650824405"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11.5 11.5 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>Bel</a>
+      </div>
+      <div class="hero__meta" data-op style="--i:4">
+        <a href="#reviews"><svg class="ster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg>4,8 uit 17 reviews op Google</a>
+      </div>
+    </div>
+    <div class="hero__beeld">
+      <div class="ring groot"><div class="foto"><img src="img/werk-7.webp" width="900" height="1125" alt="Halflang honingblond haar met zachte golven" fetchpriority="high" style="object-position:50% 40%"></div></div>
+      <div class="ring klein"><div class="foto"><img src="img/werk-4.webp" width="900" height="1200" alt="Lichtblond haar met krullen" style="object-position:50% 35%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main id="inhoud">
+
+<section class="sec wit" id="over">
+  <div class="sec__in over">
+    <figure class="over__beeld ring" data-toon><div class="foto"><img src="img/werk-3.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Golvend blond haar met lichte accenten, van opzij" style="object-position:45% 40%"></div></figure>
+    <div data-toon style="--w:120ms">
+      <p class="label">Even bij Melanie</p>
+      <h2>Geen drukke salon, <em>wel alle aandacht.</em></h2>
+      <p class="tekst">Mel's Haarstudio is een kleine kapsalon aan huis. Je zit er rustig, met één kapster die je kent en die meedenkt over wat bij je past. Zo ga je naar huis met haar waar je blij van wordt.</p>
+      <ul class="over__punten">
+        <li><b>1</b><span>Eén kapster, persoonlijk en gezellig</span></li>
+        <li><b>2</b><span>Op afspraak, dus nooit wachten</span></li>
+        <li><b>3</b><span>Online boeken wanneer het jou uitkomt</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec donker" id="diensten">
+  <div class="sec__in dn">
+    <div class="dn__kop" data-toon>
+      <p class="label">Behandelingen</p>
+      <h2>Van knipbeurt tot <em>nieuw blond.</em></h2>
+      <p class="intro">Alle behandelingen, prijzen en vrije tijden vind je in de online agenda.</p>
+      <a class="btn" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Bekijk en boek</a>
+    </div>
+    <ul class="dienst">
+      <li data-toon><h3>Knippen</h3><p>In model, bijwerken of iets nieuws</p></li>
+      <li data-toon style="--w:60ms"><h3>Kleuren en verven</h3><p>Een frisse tint of uitgroei weg</p></li>
+      <li data-toon style="--w:120ms"><h3>Blonderen en toner</h3><p>Lichter, met de juiste tint erover</p></li>
+      <li data-toon style="--w:180ms"><h3>Highlights en balayage</h3><p>Zachte, lichte overgangen</p></li>
+      <li data-toon style="--w:240ms"><h3>Föhnen en krullen</h3><p>Golven die blijven zitten</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="werk">
+  <div class="sec__in">
+    <div data-toon>
+      <p class="label">Werk</p>
+      <h2>Uit de stoel <em>van Mel's.</em></h2>
+    </div>
+    <div class="werk">
+      <figure data-toon><img src="img/werk-1.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Lang blond haar met golven" style="object-position:50% 40%"></figure>
+      <figure data-toon style="--w:100ms"><img src="img/werk-5.webp" width="900" height="1199" loading="lazy" decoding="async" alt="Blond haar dat overloopt in koperroze punten"></figure>
+      <figure data-toon style="--w:200ms"><img src="img/werk-2.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Karamelblond haar met grote golven"></figure>
+      <figure data-toon><img src="img/werk-6.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Steil haar met zachte balayage"></figure>
+      <figure data-toon style="--w:100ms"><img src="img/werk-4.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Lichtblond haar met krullen"></figure>
+      <figure data-toon style="--w:200ms"><img src="img/werk-7.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Honingblond haar met golven"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec wit" id="reviews">
+  <div class="sec__in rev">
+    <div class="rev__score" data-toon>
+      <p class="label">Reviews</p>
+      <div class="ring" style="margin-top:26px"><b aria-label="4,8 van de 5 sterren">4,8</b></div>
+      <span class="sterren" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg></span>
+      <p>Gemiddeld uit 17 reviews op Google.</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Mel's+Haarstudio+Franeker" target="_blank" rel="noopener">Lees ze op Google</a>
+    </div>
+    <div class="quotes">
+      <figure class="quote" data-toon>
+        <blockquote><p>“Heel blij met het eindresultaat van blonderen, verven en een toner! Hele lieve gezellige kapster. De prijs-kwaliteitverhouding is meer dan perfect!”</p></blockquote>
+        <figcaption>Jella, via Google</figcaption>
+      </figure>
+      <figure class="quote" data-toon style="--w:100ms">
+        <blockquote><p>“Prachtige kapsalon en een hele aardige en gezellige dame en goed geknipt. Ben ontzettend blij met mijn kapsel, dankjewel Melanie.”</p></blockquote>
+        <figcaption>Hieke, via Google</figcaption>
+      </figure>
+      <figure class="quote" data-toon style="--w:200ms">
+        <blockquote><p>“5 sterren en dat zegt alles.”</p></blockquote>
+        <figcaption>Hannie, via Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bezoek">
+  <div class="sec__in bez">
+    <div data-toon>
+      <p class="label">Bezoek</p>
+      <h2>Tot snel <em>in Franeker.</em></h2>
+      <div class="bez__adres">
+        <address>Yme Schuitmakerstraat 7<br>Franeker</address>
+        <p><a href="tel:+31650824405">06 50 82 44 05</a></p>
+      </div>
+      <div class="bez__knoppen">
+        <a class="btn btn--zwart" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Boek online</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Yme+Schuitmakerstraat+7%2C+Franeker" target="_blank" rel="noopener">Route</a>
+      </div>
+    </div>
+    <div class="afspraak" data-toon style="--w:120ms">
+      <div>
+        <h3>Alleen op afspraak</h3>
+        <p>In de online agenda zie je meteen welke tijden nog vrij zijn.</p>
+        <a class="btn btn--zwart" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Kies een tijd</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="voet">
+  <div class="voet__in">
+    <p class="voet__merk"><img src="img/logo-wit.webp" width="900" height="701" loading="lazy" alt="Mel's Haarstudio"></p>
+    <div class="voet__kol">
+      <div><h3>Adres</h3><address>Yme Schuitmakerstraat 7<br>Franeker</address></div>
+      <div><h3>Afspraak</h3><p><a href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Boek online</a><br><a href="tel:+31650824405">06 50 82 44 05</a></p></div>
+      <div><h3>Bij Mel's</h3><p>Kapsalon aan huis<br>Alleen op afspraak</p></div>
+    </div>
+    <p class="voet__klein"><span>© 2026 Mel's Haarstudio</span><span>Website door <a href="https://weblokaal.com" target="_blank" rel="noopener">Weblokaal</a></span></p>
+  </div>
+</footer>
+
+<!-- ============ WEBLOKAAL-BLOK: START (weghalen bij livegang) ============ -->
+<aside class="wl-blok" aria-label="Aanbod van Weblokaal">
+  <div class="wl-blok__in">
+    <p class="wl-blok__merk">Web<span style="color:#8CC0A2">lokaal</span></p>
+    <p class="wl-blok__kop">Bevalt deze website?</p>
+    <p>Stuur een appje, dan staat hij binnen een week live.</p>
+    <p class="wl-wens"><strong>Alles kan nog naar uw wens worden aangepast:</strong> foto's, teksten, kleuren en indeling.</p>
+    <p class="wl-blok__prijs"><strong>€29,99 per maand</strong>, inclusief domeinnaam, hosting en onderhoud. Geen opstartkosten, maandelijks opzegbaar. Uw eigen online agenda koppelen we er gewoon aan.</p>
+    <a class="wl-knop" href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Mel's%20Haarstudio%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>App Weblokaal</a>
+    <p class="wl-klein">Dit is een voorbeeld van Weblokaal en niet de officiële website van Mel's Haarstudio.</p>
+  </div>
+</aside>
+<!-- ============ WEBLOKAAL-BLOK: EINDE ============ -->
+
+<div class="mobbar" id="mobbar">
+  <a class="btn btn--zwart" href="https://mels-haarstudio.salonized.com/" target="_blank" rel="noopener">Boek online</a>
+  <a class="btn" href="tel:+31650824405">Bel</a>
+</div>
+
+<script>
+(function(){
+  var d=document,b=d.body;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('is-aan')})});
+  var logo=d.querySelector('.logo-groot');
+  function scrol(){b.classList.toggle('is-gescrold',logo.getBoundingClientRect().bottom<60)}
+  scrol();window.addEventListener('scroll',scrol,{passive:true});
+  var els=d.querySelectorAll('[data-toon]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    els.forEach(function(el){io.observe(el)});
+    var mob=d.getElementById('mobbar'),hk=d.getElementById('heroknoppen');
+    new IntersectionObserver(function(es){mob.classList.toggle('is-zichtbaar',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(hk);
+  }else{els.forEach(function(el){el.classList.add('in')})}
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Mel's Haarstudio","telephone":"+31650824405",
+"address":{"@type":"PostalAddress","streetAddress":"Yme Schuitmakerstraat 7","addressLocality":"Franeker","addressCountry":"NL"}}
+</script>
+<!-- Vercel Web Analytics: meet of de QR-code gescand is -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
