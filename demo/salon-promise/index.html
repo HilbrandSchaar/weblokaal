@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Werkt de link zonder schuine streep aan het eind (…/demo/salon-promise), dan zetten we die erachter. Anders vindt de browser de foto's en lettertypes niet. -->
+<script>(function(){try{var l=location;if(/^https?:$/.test(l.protocol)&&!/(\/|\.html?)$/.test(l.pathname))history.replaceState(null,"",l.pathname+"/"+l.search+l.hash)}catch(e){}})()</script>
+<title>Salon Promise | Kapsalon in Harlingen</title>
+<meta name="description" content="Kapsalon aan de Grote Bredeplaats in Harlingen. Knippen, kleuren, balayage, extensions en headspa. Boek online of bel 0517 433 575.">
+<!-- Voorbeeldwebsite: niet laten indexeren door zoekmachines. Weghalen bij livegang. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B1613">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Salon Promise | Kapsalon in Harlingen">
+<meta property="og:description" content="Knippen, kleuren, balayage, extensions en headspa aan de Grote Bredeplaats. Boek online.">
+<meta property="og:image" content="https://weblokaal.com/demo/salon-promise/img/deel.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231B1613'/%3E%3Ccircle cx='32' cy='32' r='28.5' fill='none' stroke='%23B8935A' stroke-width='1.2'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Georgia,serif' font-size='25' fill='%23DCC08B'%3ESP%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(document.body)document.body.classList.add('is-geladen')},3000)</script>
+<!-- vooraf laden -->
+<script>(function(d){[["image","img/interieur.webp"],["font","fonts/bodoni-moda.woff2"],["font","fonts/jost.woff2"]].forEach(function(a){var k=d.createElement("link");k.rel="preload";k.as=a[0];k.href=a[1];if(a[0]==="font"){k.type="font/woff2";k.crossOrigin="anonymous"}d.head.appendChild(k)})})(document)</script>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url("fonts/bodoni-moda.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("fonts/bodoni-moda-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost";src:url("fonts/jost.woff2") format("woff2");font-weight:300 600;font-style:normal;font-display:swap}
+
+:root{
+  --etalage:#1B1613;      /* donker glas van de etalage */
+  --espresso:#2C241E;     /* tekst op licht */
+  --zand:#E8DDCE;         /* de shirts, de fauteuils */
+  --kalk:#F4EEE4;         /* de balie */
+  --taupe:#A99A8A;        /* de muren */
+  --grijsbruin:#65584D;   /* gedempte tekst op licht */
+  --messing:#B8935A;      /* het monogram op de ruit */
+  --messing-licht:#DCC08B;
+  --messing-diep:#735620; /* messing als tekst op licht */
+  --lijn:rgba(44,36,30,.17);
+  --lijn-licht:rgba(244,238,228,.16);
+  --serif:"Bodoni Moda","Didot","Bodoni MT","Times New Roman",serif;
+  --sans:"Jost","Futura","Century Gothic","Helvetica Neue",Arial,sans-serif;
+  --rand:clamp(20px,5.2vw,76px);
+  --max:1240px;
+  --zacht:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--zand);color:var(--espresso);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,dl,dd,address,blockquote,table{margin:0;padding:0}
+ul{list-style:none}
+address{font-style:normal}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-optical-sizing:auto}
+em{font-style:italic}
+:focus-visible{outline:2px solid var(--messing);outline-offset:4px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--kalk);color:var(--espresso);padding:12px 16px;border-radius:4px}
+.skip:focus{top:12px}
+
+::selection{background:var(--messing);color:var(--etalage)}
+
+/* fijne korrel op de donkere vlakken, zodat ze niet vlak ogen */
+.hero,.donker,.voet{position:relative}
+.hero::after,.donker::after,.voet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero__in,.donker .sec__in,.voet__in,.voet .ribbel{position:relative;z-index:1}
+
+/* ---------- bouwstenen ---------- */
+.label{font:500 .72rem/1.2 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--messing-diep);display:flex;align-items:center;gap:14px}
+.label::before{content:"";width:30px;height:1px;background:currentColor;flex:none}
+.donker .label{color:var(--messing)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:54px;padding:0 1.75em;border-radius:999px;border:1px solid transparent;font:500 .78rem/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .35s var(--zacht),color .35s var(--zacht),border-color .35s var(--zacht),transform .35s var(--zacht)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .35s var(--zacht)}
+.btn:hover svg{transform:translateX(4px)}
+.btn--goud{background:var(--messing);color:var(--etalage)}
+.btn--goud:hover{background:var(--messing-licht)}
+.btn--lijn{border-color:rgba(244,238,228,.42);color:var(--kalk)}
+.btn--lijn:hover{border-color:var(--kalk);background:rgba(244,238,228,.08)}
+.btn--donker{background:var(--espresso);color:var(--kalk)}
+.btn--donker:hover{background:var(--etalage)}
+.btn--rand{border-color:rgba(44,36,30,.5);color:var(--espresso)}
+.btn--rand:hover{border-color:var(--espresso);background:rgba(44,36,30,.06)}
+
+.tekstlink{display:inline-flex;align-items:center;gap:.6em;font:500 .78rem/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;text-decoration:none;padding:.9em 0;border-bottom:1px solid currentColor}
+.tekstlink svg{width:15px;height:15px;transition:transform .35s var(--zacht)}
+.tekstlink:hover svg{transform:translateX(5px)}
+
+/* foto met een dunne messing lijst die een slag verschoven is */
+.lijst{position:relative;isolation:isolate}
+.lijst::before{content:"";position:absolute;inset:0;border:1px solid var(--messing);transform:translate(12px,12px);z-index:-1;transition:transform 1.1s var(--zacht) .25s,opacity 1.1s ease .25s}
+.lijst .foto{overflow:hidden;background:var(--taupe)}
+.lijst img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- kenmerk: de geribbelde balie met de messing band ---------- */
+.ribbel{--r:14px;--schaduw:.12;position:relative;height:clamp(72px,9.5vw,118px);
+  background:
+    linear-gradient(180deg,rgba(27,22,19,var(--schaduw)) 0,rgba(27,22,19,0) 26%,rgba(27,22,19,0) 84%,rgba(27,22,19,.14) 100%),
+    linear-gradient(90deg,#9c8b7b 0,#9c8b7b 5%,#cdbead 12%,#e0d4c4 34%,#e9dfd1 48%,#e1d5c5 62%,#d3c5b3 80%,#bfb09e 93%,#ab9a89 100%) 0 0/var(--r) 100% repeat-x}
+.ribbel::after{content:"";position:absolute;left:0;right:0;top:63%;height:6px;
+  background:
+    linear-gradient(90deg,rgba(70,48,14,.32) 0,rgba(70,48,14,.32) 5%,rgba(255,240,205,.24) 46%,rgba(70,48,14,.22) 100%) 0 0/var(--r) 100% repeat-x,
+    linear-gradient(180deg,#ecd49e 0,#c7a162 32%,#a37d3f 68%,#7e5e29 100%);
+  box-shadow:0 2px 3px rgba(27,22,19,.28)}
+.ribbel--smal{height:clamp(38px,4.6vw,54px)}
+.ribbel--smal::after{top:58%;height:4px}
+@media (min-width:900px){.ribbel{--r:16px}}
+
+/* ---------- kopbalk ---------- */
+.kopbalk{position:sticky;top:0;z-index:90;height:0}
+.kopbalk__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px;padding:0 max(var(--rand),calc((100% - var(--max))/2));color:var(--kalk);transition:background-color .4s ease,height .4s var(--zacht),box-shadow .4s ease}
+.is-gescrold .kopbalk__in{background:rgba(27,22,19,.97);box-shadow:0 1px 0 var(--lijn-licht)}
+@supports ((-webkit-backdrop-filter:blur(8px)) or (backdrop-filter:blur(8px))){
+  .is-gescrold .kopbalk__in{background:rgba(27,22,19,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.merk{font:500 .86rem/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:var(--kalk);white-space:nowrap;position:relative;z-index:3}
+.nav{display:none}
+.kopbalk .btn{display:none}
+.menuknop{position:relative;z-index:3;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:var(--kalk);cursor:pointer;display:none;place-items:center}
+.js .menuknop{display:grid}
+.menuknop span{grid-area:1/1;width:26px;height:1.5px;background:currentColor;transition:transform .45s var(--zacht)}
+.menuknop span:nth-child(1){transform:translateY(-4.5px)}
+.menuknop span:nth-child(2){transform:translateY(4.5px)}
+.menu-open .menuknop span:nth-child(1){transform:rotate(45deg)}
+.menu-open .menuknop span:nth-child(2){transform:rotate(-45deg)}
+
+.menu{position:fixed;inset:0;z-index:80;background:var(--etalage);color:var(--kalk);display:flex;flex-direction:column;justify-content:space-between;padding:108px var(--rand) calc(28px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s;overflow-y:auto}
+.menu-open .menu{visibility:visible;opacity:1;transition:opacity .45s ease}
+.menu-open{overflow:hidden}
+.menu ul{display:grid;gap:2px}
+.menu li a{display:flex;align-items:baseline;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--lijn-licht);font:400 2rem/1.15 var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 24;text-decoration:none;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s var(--zacht)}
+.menu-open .menu li a{opacity:1;transform:none;transition-delay:calc(var(--i)*60ms + 120ms)}
+.menu__onder{display:grid;gap:12px;padding-top:28px}
+.menu__onder .btn{width:100%}
+
+@media (min-width:980px){
+  .kopbalk__in{height:92px}
+  .is-gescrold .kopbalk__in{height:68px}
+  .merk{font-size:.95rem}
+  .nav{display:flex;gap:clamp(20px,2.6vw,40px);margin-left:auto}
+  .nav a{font:500 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:12px 0;position:relative}
+  .nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--messing);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--zacht)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .kopbalk .btn{display:inline-flex;min-height:44px;padding:0 1.5em}
+  .js .menuknop,.menu{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--etalage);color:var(--kalk);overflow:hidden}
+.hero__beeld{position:relative}
+.hero__foto{aspect-ratio:1/.94;overflow:hidden;position:relative;background:#3a3029}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hero__beeld::after{content:"";position:absolute;inset:0 0 -2px 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(27,22,19,.74) 0,rgba(27,22,19,.18) 26%,rgba(27,22,19,0) 44%,rgba(27,22,19,.6) 76%,var(--etalage) 97%)}
+.zegel{position:absolute;right:16px;bottom:104px;width:104px;height:104px;z-index:2;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.zegel__ring{transform-box:view-box;transform-origin:50% 50%;animation:draai 60s linear infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.hero__tekst{position:relative;z-index:2;margin-top:-78px;padding:0 var(--rand) 46px}
+.hero h1{font-size:clamp(2.95rem,12.6vw,3.5rem);line-height:.98;letter-spacing:-.018em;margin:16px 0 18px}
+.hero h1 em{color:var(--messing-licht)}
+.hero__sub{font-size:1.06rem;line-height:1.55;color:rgba(244,238,228,.82);max-width:30em}
+.hero__knoppen{display:flex;gap:10px;margin-top:26px}
+.hero__knoppen .btn{flex:1 1 0;padding:0 1em}
+.hero__knoppen .btn--goud{flex-grow:1.35}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px;font-size:.9rem;color:rgba(244,238,228,.78)}
+.hero__meta a{text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hero__meta a:hover{color:var(--kalk)}
+.ster{width:15px;height:15px;fill:var(--messing);flex:none}
+.status{display:inline-flex;align-items:center;gap:9px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--taupe);flex:none}
+.status.is-open::before{background:#8FBF7F;box-shadow:0 0 0 0 rgba(143,191,127,.55);animation:pols 2.4s ease-out infinite}
+@keyframes pols{to{box-shadow:0 0 0 9px rgba(143,191,127,0)}}
+.status:empty{display:none}
+.alleen-breed{display:none}
+.hero .label{color:var(--messing-licht)}
+
+@media (min-width:980px){
+  .hero__in{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,104px);max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:clamp(150px,17vh,190px) var(--rand) clamp(96px,12vh,128px);min-height:min(100vh,900px)}
+  .hero__tekst{order:1;margin:0;padding:0}
+  .hero__beeld{order:2}
+  .hero .label{color:var(--messing)}
+  .alleen-breed{display:inline}.alleen-smal{display:none}
+  .hero__beeld::before{content:"";position:absolute;inset:0;border:1px solid var(--messing);transform:translate(18px,18px)}
+  .hero__foto{aspect-ratio:5/4.5}
+  .hero__foto img{object-position:58% 50%}
+  .hero__beeld::after{inset:0;background:linear-gradient(180deg,rgba(27,22,19,.1),rgba(27,22,19,0) 40%,rgba(27,22,19,.22))}
+  .zegel{right:auto;left:-70px;bottom:-56px;width:156px;height:156px}
+  .hero h1{font-size:clamp(4rem,6.5vw,6.1rem);margin:26px 0 26px}
+  .hero__sub{font-size:1.18rem}
+  .hero__knoppen{margin-top:36px;gap:14px}
+  .hero__knoppen .btn{flex:none;padding:0 1.9em}
+  .hero__meta{margin-top:34px;font-size:.95rem}
+  .hero::before{content:"";position:absolute;right:-12%;top:-30%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(184,147,90,.13),rgba(184,147,90,0));pointer-events:none}
+}
+
+/* ---------- secties ---------- */
+.sec{padding:clamp(76px,11vw,150px) var(--rand)}
+.sec__in{max-width:var(--max);margin:0 auto}
+.kalk{background:var(--kalk)}
+.donker{background:var(--etalage);color:var(--kalk)}
+h2{font-size:clamp(2.15rem,5.1vw,3.55rem);line-height:1.05;letter-spacing:-.014em;margin-top:20px;text-wrap:balance}
+h2{font-optical-sizing:none;font-variation-settings:"opsz" 30}
+h3{font-optical-sizing:none;font-variation-settings:"opsz" 20}
+.k{letter-spacing:-.085em}
+h2 em{color:var(--messing-diep)}
+.donker h2 em{color:var(--messing-licht)}
+.intro{color:var(--grijsbruin);max-width:31em;margin-top:22px;text-wrap:pretty}
+.donker .intro{color:rgba(244,238,228,.76)}
+
+/* behandelingen */
+.beh{display:grid;gap:44px}
+.beh__kop .btn{margin-top:30px}
+.beh__lijst li{border-top:1px solid var(--lijn)}
+.beh__lijst li:last-child{border-bottom:1px solid var(--lijn)}
+.beh__lijst a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 18px;padding:20px 0;text-decoration:none;transition:padding .5s var(--zacht)}
+.beh__lijst h3{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.12;transition:color .4s ease}
+.beh__lijst p{grid-column:1;color:var(--grijsbruin);font-size:1rem;line-height:1.5}
+.rond{grid-column:2;grid-row:1/3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(44,36,30,.3);display:grid;place-items:center;transition:background-color .4s ease,border-color .4s ease,color .4s ease,transform .5s var(--zacht)}
+.rond svg{width:16px;height:16px}
+.beh__lijst a:hover{padding-left:10px}
+.beh__lijst a:hover h3{color:var(--messing-diep)}
+.beh__lijst a:hover .rond{background:var(--espresso);border-color:var(--espresso);color:var(--kalk);transform:rotate(-45deg)}
+@media (min-width:980px){
+  .beh{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,7vw,112px);align-items:start}
+  .beh__kop{position:sticky;top:120px}
+  .beh__lijst a{padding:26px 0}
+}
+
+/* de salon */
+.salon{display:grid;gap:52px}
+.salon__beeld{width:min(84%,360px)}
+.salon__beeld .foto{aspect-ratio:4/5}
+.salon__tekst p:not(.label){color:var(--grijsbruin);max-width:31em;margin-top:22px}
+.feiten{display:grid;margin-top:36px;border-top:1px solid var(--lijn)}
+.feiten div{display:grid;grid-template-columns:6.4em 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--lijn)}
+.feiten dt{font:500 .72rem/1.9 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--messing-diep)}
+@media (min-width:980px){
+  .salon{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(64px,9vw,140px);align-items:center}
+  .salon__beeld{width:100%;max-width:440px;justify-self:end}
+}
+
+/* team */
+.team{display:grid;gap:40px}
+.team__beeld .foto{aspect-ratio:598/451}
+.team__beeld figcaption{margin-top:26px;font-size:.9rem;color:var(--grijsbruin)}
+@media (min-width:980px){
+  .team{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,96px);align-items:center}
+}
+
+/* reviews en recent werk */
+.rev{display:grid;gap:60px}
+.rev__cijfer{font:400 clamp(6.6rem,27vw,12.5rem)/.82 var(--serif);letter-spacing:-.04em;color:var(--kalk);margin:24px 0 20px -.04em;font-optical-sizing:none;font-variation-settings:"opsz" 26}
+.sterren{position:relative;display:inline-block;line-height:0}
+.sterren svg{width:132px;height:24px}
+.sterren__vol{position:absolute;inset:0 auto 0 0;width:94%;overflow:hidden}
+.sterren__leeg{fill:none;stroke:var(--messing);stroke-width:1}
+.sterren__vol svg{fill:var(--messing)}
+.rev__score p.klein{margin:16px 0 22px;color:rgba(244,238,228,.76)}
+.donker .tekstlink{color:var(--messing-licht)}
+.rev__quotes{display:grid;gap:34px}
+.rev__quotes figure{border-top:1px solid var(--lijn-licht);padding-top:30px}
+.rev__quotes blockquote p{font:italic 400 clamp(1.42rem,2.5vw,1.85rem)/1.34 var(--serif);font-optical-sizing:auto}
+.rev__quotes figcaption{margin-top:18px;font:500 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--messing)}
+.werk{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;align-items:start}
+.werk p{grid-column:1/-1;color:var(--messing)}
+.werk .foto{aspect-ratio:4/5}
+.werk figure:nth-of-type(2){margin-top:44px}
+@media (min-width:980px){
+  .rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(64px,8vw,104px) clamp(56px,8vw,128px);align-items:center}
+  .rev__score{grid-column:1;grid-row:1}
+  .werk{grid-column:2;grid-row:1;gap:30px 28px}
+  .werk figure:nth-of-type(2){margin-top:72px}
+  .rev__quotes{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:start}
+}
+
+/* bezoek */
+.bez{display:grid;gap:52px}
+.bez__adres{margin-top:28px;font-size:1.12rem;line-height:1.6}
+.bez__adres a{text-decoration-color:rgba(44,36,30,.35);text-underline-offset:4px}
+.bez__adres a:hover{text-decoration-color:currentColor}
+.bez__adres p + p{margin-top:14px}
+.bez__knoppen{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.soc{display:flex;gap:28px;margin-top:30px}
+.soc a{font:500 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(44,36,30,.35)}
+.soc a:hover{border-color:currentColor}
+.uren{background:var(--zand);position:relative}
+.uren__in{padding:30px clamp(22px,4vw,44px) 34px}
+.uren h3{font-size:1.7rem}
+.uren .status{margin-top:10px;color:var(--grijsbruin);font-size:.95rem}
+.uren table{width:100%;border-collapse:collapse;margin-top:22px}
+.uren th,.uren td{padding:13px 0;border-top:1px solid var(--lijn);font-weight:400;text-align:left;font-variant-numeric:tabular-nums lining-nums}
+.uren td{text-align:right}
+.uren tr.vandaag th,.uren tr.vandaag td{font-weight:500;color:var(--espresso)}
+.uren tr.vandaag th::after{content:"vandaag";margin-left:12px;font:500 .62rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--messing-diep);border:1px solid currentColor;border-radius:999px;padding:4px 9px 3px;vertical-align:2px}
+.uren .dicht{color:var(--grijsbruin)}
+@media (min-width:980px){
+  .bez{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(56px,8vw,128px);align-items:center}
+}
+
+/* voet */
+.voet{background:var(--etalage);color:rgba(244,238,228,.78)}
+.voet__in{max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:clamp(56px,8vw,96px) var(--rand) 34px;display:grid;gap:44px}
+.voet__merk{font:400 clamp(2.4rem,7vw,4.4rem)/1 var(--serif);color:var(--kalk);letter-spacing:-.01em;font-optical-sizing:auto}
+.voet__merk em{color:var(--messing-licht)}
+.voet__kol{display:grid;gap:34px}
+.voet h3{font:500 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--messing);margin-bottom:14px}
+.voet a{text-decoration:none}
+.voet a:hover{color:var(--kalk)}
+.voet__klein{border-top:1px solid var(--lijn-licht);padding-top:24px;font-size:.84rem;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:rgba(244,238,228,.6)}
+.voet__klein a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){
+  .voet__kol{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+}
+
+/* tablet */
+@media (min-width:700px) and (max-width:979px){
+  .hero__foto{aspect-ratio:16/10}
+  .hero__foto img{object-position:50% 66%}
+  .hero__tekst{margin-top:-100px;padding-bottom:60px}
+  .hero h1{font-size:4.5rem}
+  .hero__knoppen .btn{flex:none;padding:0 2.1em}
+  .alleen-breed{display:inline}.alleen-smal{display:none}
+  .zegel{width:132px;height:132px;right:var(--rand);bottom:130px}
+  .salon{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+  .salon__beeld{width:100%}
+  .bez{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+  .rev__quotes{grid-template-columns:1fr 1fr;gap:40px}
+  .werk{max-width:600px}
+}
+
+/* vaste balk op telefoon */
+.mobbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--etalage);border-top:1px solid var(--lijn-licht);transform:translateY(110%);visibility:hidden;transition:transform .5s var(--zacht),visibility 0s linear .5s}
+.mobbar.is-zichtbaar{transform:none;visibility:visible;transition:transform .5s var(--zacht)}
+.mobbar .btn{flex:1 1 0;min-height:50px}
+.mobbar .btn--goud{flex-grow:1.6}
+@media (min-width:980px){.mobbar{display:none}}
+@media (max-width:979px){body{padding-bottom:0}.wl-blok{padding-bottom:calc(44px + 72px + env(safe-area-inset-bottom))}}
+
+/* ---------- beweging ---------- */
+.js .hero [data-op]{opacity:0;transform:translateY(26px)}
+.js .is-geladen .hero [data-op]{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.1s var(--zacht);transition-delay:calc(var(--i,0)*95ms + 180ms)}
+.js .hero__foto img{transform:scale(1.12)}
+.js .is-geladen .hero__foto img{transform:none;transition:transform 2.4s var(--zacht)}
+.js .hero__foto{clip-path:inset(0 0 100% 0)}
+.js .is-geladen .hero__foto{clip-path:inset(0 0 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.js .hero__beeld::before{opacity:0}
+.js .is-geladen .hero__beeld::before{opacity:1;transition:opacity 1.2s ease .9s}
+.js .zegel{opacity:0;transform:scale(.82) rotate(-18deg)}
+.js .is-geladen .zegel{opacity:1;transform:none;transition:opacity .9s ease 1s,transform 1.3s var(--zacht) 1s}
+
+.js [data-toon]{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s var(--zacht);transition-delay:var(--w,0ms)}
+.js [data-toon].in{opacity:1;transform:none}
+.js .lijst[data-toon]{opacity:1;transform:none}
+.js .lijst[data-toon] .foto{clip-path:inset(0 0 100% 0);transition:clip-path 1.25s cubic-bezier(.7,0,.2,1);transition-delay:var(--w,0ms)}
+.js .lijst[data-toon] img{transform:scale(1.1);transition:transform 2s var(--zacht);transition-delay:var(--w,0ms)}
+.js .lijst[data-toon]::before{opacity:0;transform:translate(0,0)}
+.js .lijst[data-toon].in .foto{clip-path:inset(0 0 0 0)}
+.js .lijst[data-toon].in img{transform:none}
+.js .lijst[data-toon].in::before{opacity:1;transform:translate(12px,12px)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .hero [data-op],.js [data-toon],.js .zegel{opacity:1!important;transform:none!important}
+  .js .hero__foto,.js .lijst[data-toon] .foto{clip-path:none!important}
+  .js .hero__foto img,.js .lijst[data-toon] img{transform:none!important}
+  .js .hero__beeld::before,.js .lijst[data-toon]::before{opacity:1!important;transform:translate(12px,12px)!important}
+}
+
+/* ---------- Weblokaal: hoort niet bij de site van de salon ---------- */
+.wl-bar,.wl-blok{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wl-bar{background:#1A211D;color:#DDE3DE;display:flex;align-items:center;justify-content:center;gap:10px 14px;padding:8px 14px;font-size:.8rem;line-height:1.3;position:relative;z-index:95}
+.wl-bar strong{color:#fff;font-weight:700}
+.wl-bar .wl-groen{color:#8CC0A2}
+.wl-bar a{flex:none;background:#F8CF6A;color:#1A211D;font-weight:700;text-decoration:none;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.wl-blok{background:#1A211D;color:#DDE3DE;padding:44px var(--rand);text-align:center;position:relative;z-index:1}
+.wl-blok__in{max-width:620px;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.wl-blok .wl-blok__merk{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:#fff}
+.wl-blok .wl-blok__kop{font-weight:800;font-size:clamp(1.6rem,5vw,2.2rem);letter-spacing:-.03em;line-height:1.1;color:#fff}
+.wl-blok p{font-size:1rem;line-height:1.5}
+.wl-blok__prijs strong{color:#F8CF6A}
+.wl-knop{display:inline-flex;align-items:center;gap:10px;background:#F8CF6A;color:#1A211D;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 24px;margin-top:6px}
+.wl-knop svg{width:20px;height:20px}
+.wl-klein{font-size:.8rem!important;color:#9FAAA3}
+</style>
+</head>
+<body>
+
+<!-- ============ WEBLOKAAL DEMO-BALK: START (weghalen bij livegang) ============ -->
+<aside class="wl-bar" aria-label="Over deze voorbeeldwebsite">
+  <span>Voorbeeld voor <strong>Salon Promise</strong>, gemaakt door <strong>Web<span class="wl-groen">lokaal</span></strong></span>
+  <a href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Salon%20Promise%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener">Zet live</a>
+</aside>
+<!-- ============ WEBLOKAAL DEMO-BALK: EINDE ============ -->
+
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<div class="kopbalk">
+  <div class="kopbalk__in">
+    <a class="merk" href="#top" aria-label="Salon Promise, naar boven">Salon Promise</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#behandelingen">Behandelingen</a>
+      <a href="#salon">De salon</a>
+      <a href="#team">Team</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#bezoek">Bezoek</a>
+    </nav>
+    <a class="btn btn--goud" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a>
+    <button class="menuknop" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
+  </div>
+</div>
+
+<nav class="menu" id="menu" aria-label="Menu">
+  <ul>
+    <li><a style="--i:0" href="#behandelingen">Behandelingen</a></li>
+    <li><a style="--i:1" href="#salon">De salon</a></li>
+    <li><a style="--i:2" href="#team">Team</a></li>
+    <li><a style="--i:3" href="#reviews">Reviews</a></li>
+    <li><a style="--i:4" href="#bezoek">Bezoek</a></li>
+  </ul>
+  <div class="menu__onder">
+    <a class="btn btn--goud" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a>
+    <a class="btn btn--lijn" href="tel:+31517433575">Bel 0517 433 575</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__in">
+    <div class="hero__beeld">
+      <div class="hero__foto">
+        <img src="img/interieur.webp" width="1360" height="904" alt="De zithoek van Salon Promise met ronde fauteuils en grote ramen" fetchpriority="high">
+      </div>
+      <!-- Tijdelijk zegel. Vervangen door het echte logo van de salon. -->
+      <svg class="zegel" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs><path id="zegelpad" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <circle cx="100" cy="100" r="99" fill="#1B1613"/>
+        <circle cx="100" cy="100" r="93" fill="none" stroke="#B8935A" stroke-width="1"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#B8935A" stroke-width=".8"/>
+        <g class="zegel__ring">
+          <text font-family="Jost, Futura, sans-serif" font-weight="500" font-size="11.5" fill="#DCC08B"><textPath href="#zegelpad" xlink:href="#zegelpad" textLength="472" lengthAdjust="spacing">SALON PROMISE · HARLINGEN · SALON PROMISE · HARLINGEN ·</textPath></text>
+        </g>
+        <text x="86" y="122" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-size="64" fill="#DCC08B">S</text>
+        <text x="113" y="128" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-size="64" fill="#B8935A">P</text>
+      </svg>
+    </div>
+    <div class="hero__tekst">
+      <p class="label" data-op style="--i:0">Kapsalon in Harlingen</p>
+      <h1 data-op style="--i:1">Een <em>belofte</em><br>aan je haar.</h1>
+      <p class="hero__sub" data-op style="--i:2">Knippen, kleuren en balayage aan de Grote Bredeplaats. Door een team dat je op je gemak stelt.</p>
+      <div class="hero__knoppen" id="heroknoppen" data-op style="--i:3">
+        <a class="btn btn--goud" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a>
+        <a class="btn btn--lijn" href="tel:+31517433575"><span>Bel <span class="alleen-breed">0517 433 575</span><span class="alleen-smal">ons</span></span></a>
+      </div>
+      <div class="hero__meta" data-op style="--i:4">
+        <a href="#reviews"><svg class="ster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg>4,7 uit 229 reviews op Google</a>
+        <span class="status" data-status></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ribbel" style="--schaduw:.46" aria-hidden="true"></div>
+
+<main id="inhoud">
+
+<section class="sec" id="behandelingen">
+  <div class="sec__in beh">
+    <div class="beh__kop" data-toon>
+      <p class="label">Behandelingen</p>
+      <h2><span class="k">W</span>aar mogen we je voor <em>inplannen?</em></h2>
+      <p class="intro">Van een frisse coupe tot een compleet nieuwe kleur. Online kies je je behandeling en een moment dat jou past.</p>
+      <a class="btn btn--donker" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Bekijk alle behandelingen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <ul class="beh__lijst">
+      <li data-toon style="--w:0ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Knippen online boeken"><h3>Knippen</h3><p>Voor dames, heren en kinderen.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:60ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Kleuren online boeken"><h3>Kleuren</h3><p>Van subtiel opfrissen tot een heel nieuwe tint.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:120ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Balayage en highlights online boeken"><h3>Balayage en highlights</h3><p>Zachte overgangen en lichte accenten, afgewerkt met de juiste toner.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:180ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Extensions online boeken"><h3>Extensions</h3><p>Hairextensions en wax extensions voor meer lengte en volume.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:240ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Headspa online boeken"><h3>Headspa</h3><p>Uitgebreide verzorging voor hoofdhuid en haar.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:300ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Föhnen en styling online boeken"><h3>Föhnen en styling</h3><p>Voor een feest, een foto of gewoon omdat het kan.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+      <li data-toon style="--w:360ms"><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener" aria-label="Massages en nagels online boeken"><h3>Massages en nagels</h3><p>Even tot rust komen, in dezelfde salon.</p><span class="rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec kalk" id="salon">
+  <div class="sec__in salon">
+    <figure class="salon__beeld lijst" data-toon>
+      <div class="foto"><img src="img/interieur-detail.webp" width="680" height="850" loading="lazy" decoding="async" alt="De geribbelde balie met messing band, een kast met haarproducten en een vaas met takken"></div>
+    </figure>
+    <div class="salon__tekst" data-toon style="--w:120ms">
+      <p class="label">De salon</p>
+      <h2>Even gaan zitten aan de <em>Grote Bredeplaats.</em></h2>
+      <p>Salon Promise vind je in het centrum van Harlingen, in een licht pand met grote ramen. Neem plaats in een van de ronde fauteuils, wij komen je zo halen.</p>
+      <dl class="feiten">
+        <div><dt>Adres</dt><dd>Grote Bredeplaats 14</dd></div>
+        <div><dt>Koopavond</dt><dd>Donderdag open tot 21:00</dd></div>
+        <div><dt>Afspraak</dt><dd>Online boeken, dag en nacht</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="sec__in team">
+    <div class="team__kop" data-toon>
+      <p class="label">Het team</p>
+      <h2>De mensen <em>achter de schaar.</em></h2>
+      <p class="intro">Dit zijn wij. Samen zorgen we dat je je welkom voelt, vanaf het moment dat je binnenstapt.</p>
+    </div>
+    <figure class="team__beeld">
+      <div class="lijst" data-toon style="--w:120ms"><div class="foto"><img src="img/team.webp" width="1196" height="902" loading="lazy" decoding="async" alt="Het team van Salon Promise voor de gevel van de salon"></div></div>
+      <figcaption data-toon style="--w:300ms">Het team voor de salon aan de Grote Bredeplaats.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec donker" id="reviews">
+  <div class="sec__in rev">
+    <div class="rev__score" data-toon>
+      <p class="label">Reviews</p>
+      <p class="rev__cijfer" aria-label="4,7 van de 5 sterren">4,7</p>
+      <div class="sterren" aria-hidden="true">
+        <svg class="sterren__leeg" viewBox="0 0 132 24"><use href="#vijfsterren" xlink:href="#vijfsterren"/></svg>
+        <div class="sterren__vol"><svg viewBox="0 0 132 24"><use href="#vijfsterren" xlink:href="#vijfsterren"/></svg></div>
+      </div>
+      <p class="klein">Gemiddeld uit 229 reviews op Google.</p>
+      <a class="tekstlink" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Promise+Harlingen+Grote+Bredeplaats+14" target="_blank" rel="noopener">Lees alle reviews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="rev__quotes">
+      <figure data-toon>
+        <blockquote><p>“Mijn dochter is hier geknipt, meerdere keren. Elke keer weer een groot succes.”</p></blockquote>
+        <figcaption>Marloes, via Google</figcaption>
+      </figure>
+      <figure data-toon style="--w:120ms">
+        <blockquote><p>“Hele fijne ervaring bij Femke, ze heeft mijn haar van prachtige highlights en een toner voorzien en in het gewenste model geknipt.”</p></blockquote>
+        <figcaption>M., via Google</figcaption>
+      </figure>
+    </div>
+    <div class="werk">
+      <p class="label" data-toon>Ons werk</p>
+      <figure class="lijst" data-toon>
+        <div class="foto"><img src="img/resultaat-1.webp" width="828" height="1020" loading="lazy" decoding="async" alt="Lang blond haar met losse golven, gezien van achteren"></div>
+      </figure>
+      <figure class="lijst" data-toon style="--w:160ms">
+        <div class="foto"><img src="img/resultaat-2.webp" width="600" height="960" loading="lazy" decoding="async" alt="Halflang blond haar met highlights"></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec kalk" id="bezoek">
+  <div class="sec__in bez">
+    <div class="bez__tekst" data-toon>
+      <p class="label">Bezoek</p>
+      <h2>Tot snel in <em>Harlingen.</em></h2>
+      <div class="bez__adres">
+        <address>Grote Bredeplaats 14<br>8861 BB Harlingen</address>
+        <p><a href="tel:+31517433575">0517 433 575</a><br><a href="mailto:info@kapsalonpromiseharlingen.nl">info@kapsalonpromiseharlingen.nl</a></p>
+      </div>
+      <div class="bez__knoppen">
+        <a class="btn btn--donker" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a>
+        <a class="btn btn--rand" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grote+Bredeplaats+14%2C+8861+BB+Harlingen" target="_blank" rel="noopener">Route</a>
+      </div>
+      <p class="soc"><a href="https://www.instagram.com/promiseharlingen" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KapsalonPromissHar" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+    <div class="uren" data-toon style="--w:120ms">
+      <div class="ribbel ribbel--smal" aria-hidden="true"></div>
+      <div class="uren__in">
+        <h3>Openingstijden</h3>
+        <p class="status" data-status></p>
+        <table>
+          <tbody>
+            <tr data-dag="1"><th scope="row">Maandag</th><td>10:00 – 18:00</td></tr>
+            <tr data-dag="2"><th scope="row">Dinsdag</th><td>09:00 – 18:00</td></tr>
+            <tr data-dag="3"><th scope="row">Woensdag</th><td>09:00 – 18:00</td></tr>
+            <tr data-dag="4"><th scope="row">Donderdag</th><td>09:00 – 21:00</td></tr>
+            <tr data-dag="5"><th scope="row">Vrijdag</th><td>09:00 – 18:00</td></tr>
+            <tr data-dag="6"><th scope="row">Zaterdag</th><td>09:00 – 17:00</td></tr>
+            <tr data-dag="0"><th scope="row">Zondag</th><td class="dicht">Gesloten</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="voet">
+  <div class="ribbel ribbel--smal" aria-hidden="true"></div>
+  <div class="voet__in">
+    <p class="voet__merk">Salon <em>Promise</em></p>
+    <div class="voet__kol">
+      <div><h3>Adres</h3><address>Grote Bredeplaats 14<br>8861 BB Harlingen</address></div>
+      <div><h3>Contact</h3><p><a href="tel:+31517433575">0517 433 575</a><br><a href="mailto:info@kapsalonpromiseharlingen.nl">Stuur een e-mail</a></p></div>
+      <div><h3>Afspraak</h3><p><a href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a><br><a href="#bezoek">Openingstijden</a></p></div>
+      <div><h3>Volg ons</h3><p><a href="https://www.instagram.com/promiseharlingen" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/KapsalonPromissHar" target="_blank" rel="noopener">Facebook</a></p></div>
+    </div>
+    <p class="voet__klein"><span>© 2026 Salon Promise</span><span>Website door <a href="https://weblokaal.com" target="_blank" rel="noopener">Weblokaal</a></span></p>
+  </div>
+</footer>
+
+<!-- ============ WEBLOKAAL-BLOK: START (weghalen bij livegang) ============ -->
+<aside class="wl-blok" aria-label="Aanbod van Weblokaal">
+  <div class="wl-blok__in">
+    <p class="wl-blok__merk">Web<span style="color:#8CC0A2">lokaal</span></p>
+    <p class="wl-blok__kop">Bevalt deze website?</p>
+    <p>Stuur een appje, dan staat hij binnen een week live. Foto's en teksten passen we aan zoals u het wilt.</p>
+    <p class="wl-blok__prijs"><strong>€29,99 per maand</strong>, inclusief domeinnaam, hosting en onderhoud. Geen opstartkosten, maandelijks opzegbaar.</p>
+    <a class="wl-knop" href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Salon%20Promise%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>App Weblokaal</a>
+    <p class="wl-klein">Dit is een voorbeeld van Weblokaal en niet de officiële website van Salon Promise.</p>
+  </div>
+</aside>
+<!-- ============ WEBLOKAAL-BLOK: EINDE ============ -->
+
+<div class="mobbar" id="mobbar">
+  <a class="btn btn--goud" href="https://customer.optios.net/13877/booking/menu" target="_blank" rel="noopener">Boek online</a>
+  <a class="btn btn--lijn" href="tel:+31517433575" aria-label="Bel Salon Promise">Bel</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="vijfsterren">
+      <path id="eenster" d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/>
+      <use href="#eenster" xlink:href="#eenster" x="27"/><use href="#eenster" xlink:href="#eenster" x="54"/><use href="#eenster" xlink:href="#eenster" x="81"/><use href="#eenster" xlink:href="#eenster" x="108"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+(function(){
+  var d=document,b=d.body;
+  var hf=d.querySelector('.hero__foto img');
+  function begin(){requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('is-geladen')})})}
+  if(hf&&!hf.complete){var wacht=setTimeout(begin,1200);hf.addEventListener('load',function(){clearTimeout(wacht);begin()});hf.addEventListener('error',function(){clearTimeout(wacht);begin()})}else{begin()}
+
+  /* kopbalk krijgt een achtergrond zodra je scrolt */
+  var bar=d.querySelector('.wl-bar');
+  function scrol(){b.classList.toggle('is-gescrold',window.scrollY>(bar?bar.offsetHeight:0)+8)}
+  scrol();window.addEventListener('scroll',scrol,{passive:true});
+
+  /* menu op telefoon */
+  var knop=d.querySelector('.menuknop'),menu=d.getElementById('menu');
+  function zetMenu(open){b.classList.toggle('menu-open',open);knop.setAttribute('aria-expanded',open?'true':'false')}
+  knop.addEventListener('click',function(){zetMenu(!b.classList.contains('menu-open'))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))zetMenu(false)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')zetMenu(false)});
+
+  /* rustig in beeld komen bij scrollen */
+  var els=d.querySelectorAll('[data-toon]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.08});
+    els.forEach(function(el){io.observe(el)});
+    /* vaste boekbalk op telefoon: tonen zodra de knoppen in de hero uit beeld zijn */
+    var mob=d.getElementById('mobbar'),hk=d.getElementById('heroknoppen');
+    new IntersectionObserver(function(es){mob.classList.toggle('is-zichtbaar',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)}).observe(hk);
+  }else{els.forEach(function(el){el.classList.add('in')})}
+
+  /* openingstijden: vandaag markeren en tonen of de salon nu open is (Nederlandse tijd) */
+  var UREN={1:['10:00','18:00'],2:['09:00','18:00'],3:['09:00','18:00'],4:['09:00','21:00'],5:['09:00','18:00'],6:['09:00','17:00'],0:null};
+  var NAMEN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  try{
+    var delen=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    var w={},i;for(i=0;i<delen.length;i++)w[delen[i].type]=delen[i].value;
+    var dag=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w.weekday),nu=(parseInt(w.hour,10)%24)*60+parseInt(w.minute,10);
+    var min=function(t){return parseInt(t.slice(0,2),10)*60+parseInt(t.slice(3),10)};
+    var kort=function(t){return t.charAt(0)==='0'?t.slice(1):t};
+    var tekst,open=false,v=UREN[dag];
+    if(v&&nu>=min(v[0])&&nu<min(v[1])){open=true;tekst='Nu open tot '+kort(v[1])}
+    else if(v&&nu<min(v[0])){tekst='Vandaag open vanaf '+kort(v[0])}
+    else{for(i=1;i<=7;i++){var n=(dag+i)%7;if(UREN[n]){tekst='Nu gesloten. '+(i===1?'Morgen':NAMEN[n].charAt(0).toUpperCase()+NAMEN[n].slice(1))+' open vanaf '+kort(UREN[n][0]);break}}}
+    d.querySelectorAll('[data-status]').forEach(function(el){el.textContent=tekst;el.classList.toggle('is-open',open)});
+    var rij=d.querySelector('tr[data-dag="'+dag+'"]');if(rij)rij.classList.add('vandaag');
+  }catch(e){}
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Salon Promise","telephone":"+31517433575","email":"info@kapsalonpromiseharlingen.nl",
+"address":{"@type":"PostalAddress","streetAddress":"Grote Bredeplaats 14","postalCode":"8861 BB","addressLocality":"Harlingen","addressCountry":"NL"},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"10:00","closes":"18:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Friday"],"opens":"09:00","closes":"18:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"09:00","closes":"21:00"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"17:00"}]}
+</script>
+<!-- Vercel Web Analytics: meet of de QR-code gescand is -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
