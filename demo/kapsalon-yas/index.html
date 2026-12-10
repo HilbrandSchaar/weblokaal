@@ -111,7 +111,7 @@ button{font:inherit;color:inherit}
 .kopbloem{width:40px;height:40px;color:var(--roest);margin:0 auto 14px}
 
 /* reviews */
-.reviews{padding-top:clamp(40px,6vw,70px)}
+.resultaten{padding-top:clamp(40px,6vw,70px)}
 .score{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:40px}
 .score strong{font:600 clamp(4rem,10vw,6rem)/1 var(--kop);color:var(--roest)}
 .score .sterren svg{width:26px;height:26px}
@@ -303,7 +303,7 @@ button{font:inherit;color:inherit}
 <div class="kopbalk">
   <div class="kopbalk__in">
     <a class="merk" href="#top"><svg aria-hidden="true"><use href="#bl"/></svg><span>kapsalon</span><b>YAS</b></a>
-    <nav class="nav" aria-label="Hoofdmenu"><a href="#reviews">Reviews</a><a href="#resultaten">Resultaten</a><a href="#diensten">Diensten</a><a href="#boeken">Afspraak</a><a href="#contact">Contact</a></nav>
+    <nav class="nav" aria-label="Hoofdmenu"><a href="#resultaten">Resultaten</a><a href="#reviews">Reviews</a><a href="#diensten">Diensten</a><a href="#boeken">Afspraak</a><a href="#contact">Contact</a></nav>
     <a class="btn btn--creme" href="#boeken">Afspraak</a>
   </div>
 </div>
@@ -330,6 +330,27 @@ button{font:inherit;color:inherit}
     <div class="strook" data-op style="--i:6" aria-hidden="true"><div><img data-img="r4" alt=""></div><div><img data-img="r1" alt="" style="object-position:28% 50%"></div><div><img data-img="r5" alt=""></div></div>
   </div>
 </header>
+
+<section class="sec resultaten" id="resultaten">
+  <div class="in-w">
+    <div class="sec__kop" data-toon>
+      <p class="boven">resultaten</p>
+      <h2>Kleur die <em>straalt</em></h2>
+      <p>Warme koperlokken, zachte karamel of frisse blonde highlights. Een greep uit het werk van Kapsalon YAS.</p>
+    </div>
+    <div class="galerij">
+      <figure class="foto foto--breed" data-toon><img data-img="r1" alt="Glanzend bruin haar met warme koperkleurige lokken" loading="lazy"><figcaption>Warm koper</figcaption></figure>
+      <figure class="foto foto--hoog foto--boog" data-toon style="--w:80ms"><img data-img="r2" alt="Golvend haar met asblonde highlights" loading="lazy"><figcaption>Asblonde highlights</figcaption></figure>
+      <figure class="foto foto--hoog" data-toon style="--w:160ms"><img data-img="r3" alt="Korte bob met warme bruine tinten en losse krullen" loading="lazy"><figcaption>Speelse bob</figcaption></figure>
+      <figure class="foto foto--hoog" data-toon><img data-img="r4" alt="Lang golvend haar met karamelkleurige lokken" loading="lazy"><figcaption>Karamel</figcaption></figure>
+      <figure class="foto foto--hoog foto--boog" data-toon style="--w:80ms"><img data-img="r5" alt="Steil haar met lichtblonde highlights" loading="lazy"><figcaption>Lichtblond</figcaption></figure>
+    </div>
+    <div class="insta-cta" data-toon>
+      <p>Meer werk zien?<span>Volg @kapsalon_yas op Instagram</span></p>
+      <a class="btn btn--roest" href="https://www.instagram.com/kapsalon_yas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Bekijk Instagram</a>
+    </div>
+  </div>
+</section>
 
 <section class="sec reviews" id="reviews">
   <div class="in-w">
@@ -366,27 +387,6 @@ button{font:inherit;color:inherit}
       </article>
       <div class="rev rev--kort" data-toon style="--w:160ms"><footer><span class="av" style="background:#5C7E8C">E</span><div>Eelke van der Woude<small>5 sterren</small></div></footer><span class="sterren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg></span></div>
       <div class="rev rev--kort" data-toon style="--w:200ms"><footer><span class="av" style="background:#1E88C8">S</span><div>Sam Kuik<small>5 sterren</small></div></footer><span class="sterren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7l-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/></svg></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec resultaten" id="resultaten">
-  <div class="in-w">
-    <div class="sec__kop" data-toon>
-      <p class="boven">resultaten</p>
-      <h2>Kleur die <em>straalt</em></h2>
-      <p>Warme koperlokken, zachte karamel of frisse blonde highlights. Een greep uit het werk van Kapsalon YAS.</p>
-    </div>
-    <div class="galerij">
-      <figure class="foto foto--breed" data-toon><img data-img="r1" alt="Glanzend bruin haar met warme koperkleurige lokken" loading="lazy"><figcaption>Warm koper</figcaption></figure>
-      <figure class="foto foto--hoog foto--boog" data-toon style="--w:80ms"><img data-img="r2" alt="Golvend haar met asblonde highlights" loading="lazy"><figcaption>Asblonde highlights</figcaption></figure>
-      <figure class="foto foto--hoog" data-toon style="--w:160ms"><img data-img="r3" alt="Korte bob met warme bruine tinten en losse krullen" loading="lazy"><figcaption>Speelse bob</figcaption></figure>
-      <figure class="foto foto--hoog" data-toon><img data-img="r4" alt="Lang golvend haar met karamelkleurige lokken" loading="lazy"><figcaption>Karamel</figcaption></figure>
-      <figure class="foto foto--hoog foto--boog" data-toon style="--w:80ms"><img data-img="r5" alt="Steil haar met lichtblonde highlights" loading="lazy"><figcaption>Lichtblond</figcaption></figure>
-    </div>
-    <div class="insta-cta" data-toon>
-      <p>Meer werk zien?<span>Volg @kapsalon_yas op Instagram</span></p>
-      <a class="btn btn--roest" href="https://www.instagram.com/kapsalon_yas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Bekijk Instagram</a>
     </div>
   </div>
 </section>
