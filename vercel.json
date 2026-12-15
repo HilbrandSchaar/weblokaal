@@ -1,0 +1,189 @@
+{
+ "redirects": [
+  {
+   "source": "/bangz",
+   "destination": "/demo/bangz",
+   "permanent": false
+  },
+  {
+   "source": "/computervoordeel",
+   "destination": "/demo/computer-voordeel",
+   "permanent": false
+  },
+  {
+   "source": "/holtman",
+   "destination": "/demo/de-opbouw-holtman",
+   "permanent": false
+  },
+  {
+   "source": "/expression",
+   "destination": "/demo/expression",
+   "permanent": false
+  },
+  {
+   "source": "/gjaltema",
+   "destination": "/demo/gjaltema-muziekinstrumenten",
+   "permanent": false
+  },
+  {
+   "source": "/henderica",
+   "destination": "/demo/hendericas-beautique",
+   "permanent": false
+  },
+  {
+   "source": "/sonja",
+   "destination": "/demo/herenkapper-sonja",
+   "permanent": false
+  },
+  {
+   "source": "/hvtransmissies",
+   "destination": "/demo/hv-transmissies",
+   "permanent": false
+  },
+  {
+   "source": "/sipma",
+   "destination": "/demo/industriele-spuiterij-sipma",
+   "permanent": false
+  },
+  {
+   "source": "/dyko",
+   "destination": "/demo/installatiebedrijf-dyko",
+   "permanent": false
+  },
+  {
+   "source": "/arkens",
+   "destination": "/demo/kapsalon-de-arkens",
+   "permanent": false
+  },
+  {
+   "source": "/vlinder",
+   "destination": "/demo/kapsalon-de-vlinder",
+   "permanent": false
+  },
+  {
+   "source": "/jadi",
+   "destination": "/demo/kapsalon-jadi",
+   "permanent": false
+  },
+  {
+   "source": "/natasja",
+   "destination": "/demo/kapsalon-natasja",
+   "permanent": false
+  },
+  {
+   "source": "/yas",
+   "destination": "/demo/kapsalon-yas",
+   "permanent": false
+  },
+  {
+   "source": "/ymkje",
+   "destination": "/demo/kapsalon-ymkje",
+   "permanent": false
+  },
+  {
+   "source": "/knappekoppies",
+   "destination": "/demo/knappe-koppies",
+   "permanent": false
+  },
+  {
+   "source": "/rypster",
+   "destination": "/demo/madame-de-rypster",
+   "permanent": false
+  },
+  {
+   "source": "/maxlevel",
+   "destination": "/demo/max-level",
+   "permanent": false
+  },
+  {
+   "source": "/mbschilderwerk",
+   "destination": "/demo/mb-schilderwerk",
+   "permanent": false
+  },
+  {
+   "source": "/mels",
+   "destination": "/demo/mels-haarstudio",
+   "permanent": false
+  },
+  {
+   "source": "/miedema",
+   "destination": "/demo/metselbedrijf-k-miedema",
+   "permanent": false
+  },
+  {
+   "source": "/myway",
+   "destination": "/demo/my-way",
+   "permanent": false
+  },
+  {
+   "source": "/nutsadvies",
+   "destination": "/demo/nuts-advies-friesland",
+   "permanent": false
+  },
+  {
+   "source": "/bymar",
+   "destination": "/demo/salon-bymar",
+   "permanent": false
+  },
+  {
+   "source": "/promise",
+   "destination": "/demo/salon-promise",
+   "permanent": false
+  },
+  {
+   "source": "/dalstra",
+   "destination": "/demo/schildersbedrijf-dalstra",
+   "permanent": false
+  },
+  {
+   "source": "/huisman",
+   "destination": "/demo/schildersbedrijf-huisman",
+   "permanent": false
+  },
+  {
+   "source": "/sinnema",
+   "destination": "/demo/schildersbedrijf-p-sinnema",
+   "permanent": false
+  },
+  {
+   "source": "/sonnema",
+   "destination": "/demo/schildersbedrijf-sonnema",
+   "permanent": false
+  },
+  {
+   "source": "/vanderbroek",
+   "destination": "/demo/schildersbedrijf-van-der-broek",
+   "permanent": false
+  },
+  {
+   "source": "/visser",
+   "destination": "/demo/schildersbedrijf-visser-damwald",
+   "permanent": false
+  },
+  {
+   "source": "/vandermolen",
+   "destination": "/demo/schilderwerken-f-van-der-molen",
+   "permanent": false
+  },
+  {
+   "source": "/jongsma",
+   "destination": "/demo/schilderwerken-pier-jongsma",
+   "permanent": false
+  },
+  {
+   "source": "/thuishout",
+   "destination": "/demo/thuishout",
+   "permanent": false
+  },
+  {
+   "source": "/tijssen",
+   "destination": "/demo/tijssen-internationaal-transport",
+   "permanent": false
+  },
+  {
+   "source": "/vipkapsalon",
+   "destination": "/demo/vip-kapsalon-sneek",
+   "permanent": false
+  }
+ ]
+}
