@@ -184,6 +184,11 @@
    "source": "/vipkapsalon",
    "destination": "/demo/vip-kapsalon-sneek",
    "permanent": false
+  },
+  {
+   "source": "/jan",
+   "destination": "/demo/kapsalon-jan",
+   "permanent": false
   }
  ]
 }
