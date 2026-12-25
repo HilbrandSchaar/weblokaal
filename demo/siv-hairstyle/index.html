@@ -158,8 +158,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-betw
 </head>
 <body>
 <!-- ============ WEBLOKAAL DEMO-BALK: START (weghalen bij livegang) ============ -->
+<style>
+.wl-bar a.wl-ik{flex:none;display:block;width:38px;height:38px;padding:0;background:none;border-radius:50%}
+.wl-bar .wl-ik img{display:block;width:38px;height:38px;max-width:none;margin:0;border-radius:50%;object-fit:cover;border:2px solid #8CC0A2}
+.wl-bar a.wl-score{display:block;width:max-content;max-width:100%;margin-top:2px;padding:0;background:none;border-radius:0;color:#fff;font-weight:600;font-size:.76rem;text-decoration:none}
+@media (max-width:640px){.wl-bar .wl-extra{display:none}}
+.wl-ster{color:#F8CF6A;letter-spacing:1px}
+.wl-ik2{display:grid;justify-items:center;gap:10px;margin-bottom:12px}
+.wl-ik2 img{display:block;width:116px;height:116px;max-width:none;margin:0;border-radius:50%;object-fit:cover;border:3px solid #8CC0A2}
+.wl-blok .wl-ik2__naam{font-weight:800;font-size:1.2rem;color:#fff}
+.wl-revs{width:100%;margin-top:18px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:12px}
+.wl-blok .wl-revs__kop{font-weight:700;color:#fff}
+.wl-rev{background:rgba(255,255,255,.07);border-radius:12px;padding:16px 18px;text-align:left}
+.wl-blok .wl-rev p{margin:4px 0 6px;color:#fff;font-size:1rem}
+.wl-blok .wl-rev .wl-rev__wie{margin:0;color:#B4BEB7;font-size:.86rem}
+.wl-blok a.wl-revs__link{color:#F8CF6A;font-size:.92rem;text-decoration:underline;justify-self:center}
+</style>
 <aside class="wl-bar" aria-label="Over deze voorbeeldwebsite">
-  <span>Voorbeeld voor <strong>Siv Hairstyle</strong> door <strong>Web<span class="wl-groen">lokaal</span></strong>. Alles is nog aan te passen.</span>
+  <a class="wl-ik" href="#weblokaal" aria-label="Over Hilbrand van Weblokaal"><img src="/wl/hilbrand.webp" alt="" width="38" height="38"></a>
+  <span>Voorbeeld voor <strong>Siv Hairstyle</strong> door <strong>Web<span class="wl-groen">lokaal</span></strong>.<span class="wl-extra"> Alles is nog aan te passen.</span><a class="wl-score" href="#weblokaal"><span class="wl-ster" aria-hidden="true">★★★★★</span> 5,0 op Google</a></span>
   <a href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Siv%20Hairstyle%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener">Zet live</a>
 </aside>
 <!-- ============ WEBLOKAAL DEMO-BALK: EINDE ============ -->
@@ -221,14 +238,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-betw
 <footer data-donker><div class="wrap"><span>Kapsalon Siv Hairstyle</span><span>Woldpromenade 7, 8331 JD Steenwijk</span></div></footer>
 <div class="onder" id="onder"><a class="knop" href="https://wa.me/31681751499" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#app"/></svg>Stuur een appje</a><a class="knop" href="tel:0681751499"><svg aria-hidden="true"><use href="#tel"/></svg>Bellen</a></div>
 <!-- ============ WEBLOKAAL-BLOK: START (weghalen bij livegang) ============ -->
-<aside class="wl-blok" aria-label="Aanbod van Weblokaal">
+<aside class="wl-blok" id="weblokaal" aria-label="Aanbod van Weblokaal">
   <div class="wl-blok__in">
     <p class="wl-blok__merk">Web<span style="color:#8CC0A2">lokaal</span></p>
+    <div class="wl-ik2">
+      <img src="/wl/hilbrand.webp" alt="Hilbrand van Weblokaal" width="116" height="116" loading="lazy">
+      <p class="wl-ik2__naam">Hoi, ik ben Hilbrand uit Leeuwarden</p>
+      <p>Ik heb deze website speciaal voor u gemaakt. Vragen of iets aanpassen? App mij gerust.</p>
+    </div>
     <p class="wl-blok__kop">Bevalt deze website?</p>
     <p>Stuur een appje, dan staat hij binnen een week live.</p>
     <p class="wl-wens"><strong>Alles kan nog naar uw wens worden aangepast:</strong> foto's, teksten, kleuren en indeling.</p>
     <p class="wl-blok__prijs"><strong>€29,99 per maand</strong>, inclusief domeinnaam, hosting en onderhoud. Geen opstartkosten, maandelijks opzegbaar.</p>
     <a class="wl-knop" href="https://wa.me/31650613455?text=Hoi!%20Ik%20heb%20de%20voorbeeldwebsite%20van%20Siv%20Hairstyle%20gezien%20en%20wil%20hem%20graag%20live%20zetten." target="_blank" rel="noopener">App Weblokaal</a>
+    <div class="wl-revs">
+      <p class="wl-revs__kop"><span class="wl-ster" aria-hidden="true">★★★★★</span> 5,0 op Google</p>
+      <div class="wl-rev"><span class="wl-ster" role="img" aria-label="5 van 5 sterren">★★★★★</span><p>“Hartelijk dank voor uw uitstekende werk, steun en persoonlijke aanpak! Ik wens u veel succes, groei en tevreden klanten toe.”</p><p class="wl-rev__wie">Natalia Tsupa, via Google</p></div>
+      <div class="wl-rev"><span class="wl-ster" role="img" aria-label="5 van 5 sterren">★★★★★</span><p>“Mooie website laten maken voor mijn Bed and Breakfast. Fijne service en de website stond binnen 2 dagen online. Aanrader.”</p><p class="wl-rev__wie">Geert Verf, via Google</p></div>
+      <div class="wl-rev"><span class="wl-ster" role="img" aria-label="5 van 5 sterren">★★★★★</span><p>“Goede service en niet duur”</p><p class="wl-rev__wie">Stefan Endema, via Google</p></div>
+      <a class="wl-revs__link" href="https://www.google.com/maps/search/?api=1&amp;query=Weblokaal%20Leeuwarden" target="_blank" rel="noopener">Bekijk de reviews op Google</a>
+    </div>
     <p class="wl-klein">Dit is een voorbeeld van Weblokaal en niet de officiële website van Siv Hairstyle.</p>
   </div>
 </aside>
