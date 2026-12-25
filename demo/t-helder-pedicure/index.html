@@ -264,7 +264,7 @@ vec2 o=n*.0046;vec2 q=p+o;
 vec3 c=texture(bodem,q*1.7).rgb;c=mix(c,vec3(.90,.945,.975),f*.72);
 c*=mix(vec3(.80,.90,.965),vec3(1.),f*.8);
 float k=spel(q*1.25+.13,t*.36)*.62+spel(q*1.9+.51,t*.3+4.)*.4;
-float ink=texture(woord,(px+o*S*1.1)/R).a*w;vec2 sh=(px+o*S*1.1-vec2(-.006,.012)*S)/R;float is=textureLod(woord,sh,3.5).a*w;
+float ink=texture(woord,(px+o*S*.6)/R).a*w;vec2 sh=(px+o*S*.6-vec2(-.006,.012)*S)/R;float is=textureLod(woord,sh,3.5).a*w;
 c*=1.-is*.22*(1.-ink);c=mix(c,vec3(.13,.19,.25),ink);
 c+=k*mix(.5,.13,f)*mix(vec3(1.,.99,.95),vec3(1.),f)*(1.-ink*.55);
 vec2 m=vk.xy+vk.zw*.5,z=(px+o*S*1.25-m)/(vk.zw*mix(.86,1.,f));vec2 rr=rand/(vk.zw);vec2 b=abs(z)-.5-rr;float d=max(b.x*vk.z,b.y*vk.w);
